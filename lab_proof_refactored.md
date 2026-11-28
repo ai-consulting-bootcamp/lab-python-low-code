@@ -52,3 +52,18 @@ Saved 3 results to outputs/refactored_product_listings.json
 
 The structured listings are saved in
 [`outputs/refactored_product_listings.json`](./outputs/refactored_product_listings.json).
+
+## Sample JSON & Test Data
+- **Dataset & JSON mapping:** While the main batch reads from the Parquet dataset (`data/train-00000-of-00002-6cff4c59f91661c3.parquet`) and writes JSON output to `./outputs/refactored_product_listings.json`, product records map to JSON objects like:
+```json
+{
+  "products": [
+    {
+      "id": "15970",
+      "name": "Sample Product",
+      "category": "Apparel",
+      "price": 49.99,
+      "features": ["Feature A", "Feature B"]
+    }
+  ]
+}
