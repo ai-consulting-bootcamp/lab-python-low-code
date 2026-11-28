@@ -1,0 +1,6 @@
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+test_data/modular_check.json
+test_data/valid_results.json
