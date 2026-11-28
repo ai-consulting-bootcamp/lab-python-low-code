@@ -1,0 +1,14 @@
+[
+  {
+    "id": "15970",
+    "name": "Sample Product 15970",
+    "category": "Apparel",
+    "price": 49.99
+  },
+  {
+    "id": "39386",
+    "name": "Sample Product 39386",
+    "category": "Accessories",
+    "price": 29.99
+  }
+]
