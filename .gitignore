@@ -1,0 +1,30 @@
+# API keys and secrets
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+
+# Jupyter checkpoints
+.ipynb_checkpoints/
+
+# Runtime logs and execution output
+*.log
+final_api_run.txt
+
+# Unnecessary image workflow output
+product_listings.json
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+APICallingwithJson.ipynb
+product_images/
