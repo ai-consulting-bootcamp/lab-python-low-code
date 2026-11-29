@@ -1,0 +1,36 @@
+
+{
+    "products": [
+        {
+            "id": "P001",
+            "name": "Wireless Bluetooth Headphones",
+            "category": "Electronics",
+            "price": 79.99,
+            "features": [
+                "Noise cancelling",
+                "30-hour battery"
+            ]
+        },
+        {
+            "id": "P002",
+            "name": "Smart Watch",
+            "category": "Electronics",
+            "price": 129.99,
+            "features": [
+                "Heart rate monitoring",
+                "Water resistant"
+            ]
+        },
+        {
+            "id": "P003",
+            "name": "Laptop Stand",
+            "category": "Accessories",
+            "price": 49.99,
+            "features": [
+                "Adjustable Height",
+                "Aluminum Construction",
+                "Cable Management"
+            ]
+        }
+    ]
+}

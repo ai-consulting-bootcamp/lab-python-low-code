@@ -1,0 +1,18 @@
+
+{
+    "products": [
+        {
+            "id": "P004",
+            "name": "Invalid Headphones",
+            "category": "Electronics",
+            "price": -79.99,
+            "features": ["Wireless"]
+        },
+        {
+            "id": "P005",
+            "name": "Laptop",
+            "price": 899.99,
+            "features": ["Portable"]
+        }
+    ]
+}

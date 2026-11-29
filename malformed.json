@@ -1,0 +1,12 @@
+
+{
+    "products": [
+        {
+            "id": "P006",
+            "name": "Bluetooth Speaker",
+            "category": "Electronics",
+            "price": 59.99,
+            "features": ["Wireless", "Portable",]
+        }
+    ]
+}
