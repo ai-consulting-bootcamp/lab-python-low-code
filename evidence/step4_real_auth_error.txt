@@ -1,0 +1,15 @@
+# Step 4/5 - REAL API error: run with a deliberately wrong key (only for this one command, .env unchanged)
+# Run on Moritz' Mac, conda env "ironhack", 2026-11-28
+
+$ OPENAI_API_KEY=sk-wrong python product_generator_refactored.py
+Validation: 3 valid, 0 skipped (of 3 in 'data/products.json')
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+ERROR in generate_description(): AuthenticationError (401)
+  Location: Product: Wireless Bluetooth Headphones (ID: P001) | product_generator_refactored.py, line 352, in generate_description (raised in _base_client.py, line 1248, in request)
+  Message: Error code: 401 - Incorrect API key provided: sk-wrong. You can find your API key at https://platform.openai.com/account/api-keys.
+  Suggestion: Your API key is wrong or expired. Check OPENAI_API_KEY in .env.
+  -> Stopping the batch: with an invalid API key all further calls would fail too.
+
+Summary: 0 succeeded, 1 failed, 2 not attempted
+  - FAILED: P001 (AuthenticationError)
+No descriptions were generated, so no output file was written.

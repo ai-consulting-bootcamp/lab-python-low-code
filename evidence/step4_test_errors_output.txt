@@ -1,0 +1,103 @@
+# Step 4/5 - simulated API errors with a fake client (no real API calls)
+# Run on Moritz' Mac, conda env "ironhack", 2026-11-28
+
+$ python test_errors.py
+Validation: 3 valid, 0 skipped (of 3 in 'data/products.json')
+
+======================================================================
+A) Network error (no WiFi) on product 2 -> skip it, continue with 3
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+ERROR in generate_description(): APIConnectionError (network)
+  Location: Product: Smart Watch (ID: P002) | product_generator_refactored.py, line 352, in generate_description (raised in test_errors.py, line 53, in create)
+  Message: Connection error. Cause: unknown
+  Suggestion: Could not reach api.openai.com. Check your WiFi / VPN / firewall.
+  -> Skipping P002, continuing with the next product.
+[3/3] Generating description for Laptop Stand (P003) ...
+
+Summary: 2 succeeded, 1 failed, 0 not attempted
+  - FAILED: P002 (APIConnectionError)
+-> results kept: ['P001', 'P003'] (expected: P001, P003)
+
+======================================================================
+B) Timeout on product 1
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+ERROR in generate_description(): APITimeoutError (network)
+  Location: Product: Wireless Bluetooth Headphones (ID: P001) | product_generator_refactored.py, line 352, in generate_description (raised in test_errors.py, line 53, in create)
+  Message: No answer from the API within 30 seconds.
+  Suggestion: Check your internet connection or try again later.
+  -> Skipping P001, continuing with the next product.
+[2/3] Generating description for Smart Watch (P002) ...
+[3/3] Generating description for Laptop Stand (P003) ...
+
+Summary: 2 succeeded, 1 failed, 0 not attempted
+  - FAILED: P001 (APITimeoutError)
+
+======================================================================
+C) Rate limit (429) on product 3
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+[3/3] Generating description for Laptop Stand (P003) ...
+ERROR in generate_description(): RateLimitError (429)
+  Location: Product: Laptop Stand (ID: P003) | product_generator_refactored.py, line 352, in generate_description (raised in test_errors.py, line 53, in create)
+  Message: Rate limit reached for gpt-4o-mini
+  Suggestion: Too many requests or no credit left. Wait a minute or check your OpenAI billing.
+  -> Skipping P003, continuing with the next product.
+
+Summary: 2 succeeded, 1 failed, 0 not attempted
+  - FAILED: P003 (RateLimitError)
+
+======================================================================
+D) Empty answer from the API on product 2
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+ERROR in generate_description(): ValueError (bad API response)
+  Location: Product: Smart Watch (ID: P002) | product_generator_refactored.py, line 253, in parse_api_response
+  Message: API response contains an empty description.
+  Suggestion: The API answered, but without usable text. Try again or adjust the prompt.
+  -> Skipping P002, continuing with the next product.
+[3/3] Generating description for Laptop Stand (P003) ...
+
+Summary: 2 succeeded, 1 failed, 0 not attempted
+  - FAILED: P002 (ValueError)
+
+======================================================================
+E) Wrong API key (401) on product 1 -> whole batch stops
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+ERROR in generate_description(): AuthenticationError (401)
+  Location: Product: Wireless Bluetooth Headphones (ID: P001) | product_generator_refactored.py, line 352, in generate_description (raised in test_errors.py, line 53, in create)
+  Message: Incorrect API key provided
+  Suggestion: Your API key is wrong or expired. Check OPENAI_API_KEY in .env.
+  -> Stopping the batch: with an invalid API key all further calls would fail too.
+
+Summary: 0 succeeded, 1 failed, 2 not attempted
+  - FAILED: P001 (AuthenticationError)
+
+======================================================================
+F) Model does not exist (404)
+======================================================================
+[1/1] Generating description for Wireless Bluetooth Headphones (P001) ...
+ERROR in generate_description(): NotFoundError (status 404)
+  Location: Product: Wireless Bluetooth Headphones (ID: P001) | product_generator_refactored.py, line 352, in generate_description (raised in test_errors.py, line 53, in create)
+  Message: The model 'gpt-99' does not exist
+  Suggestion: Check the request (e.g. does model 'gpt-4o-mini' exist?). For 5xx errors try again later.
+  -> Skipping P001, continuing with the next product.
+
+Summary: 0 succeeded, 1 failed, 0 not attempted
+  - FAILED: P001 (NotFoundError)
+
+======================================================================
+G) save_results() into a folder that does not exist
+======================================================================
+ERROR in save_results(): FileNotFoundError
+  Location: Output file '/var/folders/zs/gyhkg5rs1fqdv4pkkrr16mm80000gn/T/no_such_folder/out.json'
+  Message: No such file or directory
+  Suggestion: Check that the folder exists and that you have write permission.
+-> OK: FileNotFoundError was shown and re-raised
+
+All error tests finished.

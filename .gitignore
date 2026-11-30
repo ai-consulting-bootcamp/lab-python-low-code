@@ -1,0 +1,12 @@
+# Secrets - NEVER commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Log files (one per run) - an example is kept in evidence/
+logs/

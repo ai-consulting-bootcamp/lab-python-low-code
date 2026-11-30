@@ -1,0 +1,146 @@
+# Step 7 - logging added. Retry tests again (now with 'Attempt 3/3 ... giving up' and 'Permanent error - not retrying' lines) + one real run
+# Run on Moritz' Mac, conda env "ironhack", 2026-11-28
+
+$ python test_errors.py
+Loading products from 'data/products.json'
+Validation: 3 valid, 0 skipped (of 3 in 'data/products.json')
+
+======================================================================
+A) Short WiFi hiccup on Smart Watch (fails once) -> retry succeeds
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+  Attempt 1/3 failed (APIConnectionError). Retrying in 1 s ...
+[3/3] Generating description for Laptop Stand (P003) ...
+Summary: 3 succeeded, 0 failed, 0 not attempted
+-> results kept: ['P001', 'P002', 'P003'] (expected: P001, P002, P003)
+
+======================================================================
+B) Timeout twice on Headphones -> 3rd attempt succeeds
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+  Attempt 1/3 failed (APITimeoutError). Retrying in 1 s ...
+  Attempt 2/3 failed (APITimeoutError). Retrying in 2 s ...
+[2/3] Generating description for Smart Watch (P002) ...
+[3/3] Generating description for Laptop Stand (P003) ...
+Summary: 3 succeeded, 0 failed, 0 not attempted
+
+======================================================================
+C) Server error 500 once on Laptop Stand -> retry succeeds
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+[3/3] Generating description for Laptop Stand (P003) ...
+  Attempt 1/3 failed (InternalServerError). Retrying in 1 s ...
+Summary: 3 succeeded, 0 failed, 0 not attempted
+
+======================================================================
+D) WiFi down for Smart Watch (fails 3x) -> skipped after 3 attempts, others kept
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+  Attempt 1/3 failed (APIConnectionError). Retrying in 1 s ...
+  Attempt 2/3 failed (APIConnectionError). Retrying in 2 s ...
+  Attempt 3/3 failed (APIConnectionError). No attempts left - giving up.
+ERROR in generate_description(): APIConnectionError (network)
+  Location: Product: Smart Watch (ID: P002) | after 3 attempts | product_generator_refactored.py, line 429, in generate_description (raised in test_errors.py, line 67, in create)
+  Message: Connection error. Cause: unknown
+  Suggestion: Could not reach api.openai.com. Check your WiFi / VPN / firewall.
+  -> Skipping P002, continuing with the next product.
+[3/3] Generating description for Laptop Stand (P003) ...
+Summary: 2 succeeded, 1 failed, 0 not attempted
+  - FAILED: P002 (APIConnectionError)
+-> results kept: ['P001', 'P003'] (expected: P001, P003)
+
+======================================================================
+E) Rate limit (429) 3x on Laptop Stand -> skipped after 3 attempts
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+[3/3] Generating description for Laptop Stand (P003) ...
+  Attempt 1/3 failed (RateLimitError). Retrying in 1 s ...
+  Attempt 2/3 failed (RateLimitError). Retrying in 2 s ...
+  Attempt 3/3 failed (RateLimitError). No attempts left - giving up.
+ERROR in generate_description(): RateLimitError (429)
+  Location: Product: Laptop Stand (ID: P003) | after 3 attempts | product_generator_refactored.py, line 429, in generate_description (raised in test_errors.py, line 67, in create)
+  Message: Rate limit reached for gpt-4o-mini
+  Suggestion: Too many requests or no credit left. Wait a minute or check your OpenAI billing.
+  -> Skipping P003, continuing with the next product.
+Summary: 2 succeeded, 1 failed, 0 not attempted
+  - FAILED: P003 (RateLimitError)
+
+======================================================================
+F) Empty answer on Smart Watch -> no retry, skipped
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+  Attempt 1/3 failed (ValueError). Permanent error - not retrying.
+ERROR in generate_description(): ValueError (bad API response)
+  Location: Product: Smart Watch (ID: P002) | after 1 attempt | product_generator_refactored.py, line 429, in generate_description (raised in openai_wrapper.py, line 54, in parse_api_response)
+  Message: API response contains an empty description.
+  Suggestion: The API answered, but without usable text. Try again or adjust the prompt.
+  -> Skipping P002, continuing with the next product.
+[3/3] Generating description for Laptop Stand (P003) ...
+Summary: 2 succeeded, 1 failed, 0 not attempted
+  - FAILED: P002 (ValueError)
+
+======================================================================
+G) Wrong API key (401) -> no retry, whole batch stops
+======================================================================
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+  Attempt 1/3 failed (AuthenticationError). Permanent error - not retrying.
+ERROR in generate_description(): AuthenticationError (401)
+  Location: Product: Wireless Bluetooth Headphones (ID: P001) | after 1 attempt | product_generator_refactored.py, line 429, in generate_description (raised in test_errors.py, line 67, in create)
+  Message: Incorrect API key provided
+  Suggestion: Your API key is wrong or expired. Check OPENAI_API_KEY in .env.
+  -> Stopping the batch: with an invalid API key all further calls would fail too.
+Summary: 0 succeeded, 1 failed, 2 not attempted
+  - FAILED: P001 (AuthenticationError)
+
+======================================================================
+H) Model does not exist (404) -> no retry
+======================================================================
+[1/1] Generating description for Wireless Bluetooth Headphones (P001) ...
+  Attempt 1/3 failed (NotFoundError). Permanent error - not retrying.
+ERROR in generate_description(): NotFoundError (status 404)
+  Location: Product: Wireless Bluetooth Headphones (ID: P001) | after 1 attempt | product_generator_refactored.py, line 429, in generate_description (raised in test_errors.py, line 67, in create)
+  Message: The model 'gpt-99' does not exist
+  Suggestion: Check the request (e.g. does model 'gpt-4o-mini' exist?). For 5xx errors try again later.
+  -> Skipping P001, continuing with the next product.
+Summary: 0 succeeded, 1 failed, 0 not attempted
+  - FAILED: P001 (NotFoundError)
+
+======================================================================
+I) save_results() into a folder that does not exist
+======================================================================
+ERROR in save_results(): FileNotFoundError
+  Location: Output file '/var/folders/zs/gyhkg5rs1fqdv4pkkrr16mm80000gn/T/no_such_folder/out.json'
+  Message: No such file or directory
+  Suggestion: Check that the folder exists and that you have write permission.
+-> OK: FileNotFoundError was shown and re-raised
+
+All error tests finished.
+$ python product_generator_refactored.py data/invalid_products.json results_invalid.json
+Log file: logs/product_generator_20261128_145537.log
+Run started | input='data/invalid_products.json' | output='results_invalid.json' | model=gpt-4o-mini
+Loading products from 'data/invalid_products.json'
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P102
+  Message: Invalid fields:
+    - price: Input should be greater than 0
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P103
+  Message: Invalid fields:
+    - name: Field required
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P104
+  Message: Invalid fields:
+    - price: Input should be a valid number, unable to parse string as a number
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+Validation: 1 valid, 3 skipped (of 4 in 'data/invalid_products.json')
+[1/1] Generating description for Valid Desk Lamp (P101) ...
+Summary: 1 succeeded, 0 failed, 0 not attempted
+Saved 1 result(s) to 'results_invalid.json'
+# -> log file of this run saved as evidence/step7_example_run.log

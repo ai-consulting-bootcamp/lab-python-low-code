@@ -1,0 +1,17 @@
+[
+  {
+    "product_id": "P001",
+    "name": "Wireless Bluetooth Headphones",
+    "description": "Experience unparalleled sound quality with our Wireless Bluetooth Headphones, designed for the modern audiophile. Featuring advanced Bluetooth 5.0 technology, these headphones ensure seamless connectivity with all your devices. Enjoy the tranquility of your surroundings thanks to the effective noise-canceling feature. With an impressive 30-hour battery life, you can immerse yourself in your favorite tunes all day long without interruptions. Plus, the comfortable fit guarantees that you can wear them for hours on end, making them perfect for work or play. All this is yours for just $99.99."
+  },
+  {
+    "product_id": "P002",
+    "name": "Smart Watch",
+    "description": "Discover the ultimate blend of technology and style with our Smart Watch, priced at just $249.99. This cutting-edge wearable features a heart rate monitor to keep track of your fitness levels, built-in GPS for accurate outdoor navigation, and impressive water resistance for all your adventures. Plus, with sleep tracking capabilities, you can gain valuable insights into your rest patterns. Elevate your daily routine and stay connected effortlessly with this essential smartwatch designed for active lifestyles."
+  },
+  {
+    "product_id": "P003",
+    "name": "Laptop Stand",
+    "description": "Elevate your workspace with our premium Laptop Stand, designed for comfort and efficiency at just $49.99. This adjustable-height stand is crafted from durable aluminum, ensuring both stability and style while supporting better ergonomics during your work sessions. The integrated cable management system keeps your workspace tidy, allowing for a clutter-free environment. Transform your laptop experience and boost your productivity with this essential accessory that combines functionality with sleek design."
+  }
+]

@@ -1,0 +1,84 @@
+# Step 2 checkpoint - every helper tested on its own (no API call)
+# Command: python test_helpers.py   (run on Moritz' Mac, conda env "ironhack", 2026-11-28)
+
+======================================================================
+1) load_json_file() - valid file
+======================================================================
+OK: loaded 3 products
+
+======================================================================
+2) load_json_file() - missing file (error message expected)
+======================================================================
+ERROR in load_json_file(): FileNotFoundError
+  Location: File 'data/does_not_exist.json' (looked in: /Users/moritzglas/lab_low_code/lab-python-low-code)
+  Message: The file does not exist.
+  Suggestion: Check the file path and that you run the script from the repo folder.
+-> OK: FileNotFoundError was shown and re-raised
+
+======================================================================
+3) load_json_file() - malformed JSON (error message expected)
+======================================================================
+ERROR in load_json_file(): JSONDecodeError
+  Location: File 'data/malformed.json', line 7, column 7
+  Message: Expecting ',' delimiter
+  Suggestion: Check the JSON syntax at line 7 (missing comma or quote? trailing comma?).
+-> OK: JSONDecodeError was shown and re-raised
+
+======================================================================
+4) extract_product_list() - missing 'products' key (error expected)
+======================================================================
+ERROR in extract_product_list(): KeyError
+  Location: File 'fake_file.json'
+  Message: The top-level key "products" is missing.
+  Suggestion: The file must look like: {"products": [ {...}, {...} ]}
+-> OK: missing key is no longer silent
+
+======================================================================
+5) validate_product_data() - valid product
+======================================================================
+OK: id='T1' name='Test Product' category='Test' price=99.99 features=[]
+
+======================================================================
+6) validate_product_data() - every product in invalid_products.json
+======================================================================
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P102
+  Message: Invalid fields:
+    - price: Input should be greater than 0
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P103
+  Message: Invalid fields:
+    - name: Field required
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P104
+  Message: Invalid fields:
+    - price: Input should be a valid number, unable to parse string as a number
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+
+-> 1 of 4 products valid (expected: 1 of 4)
+
+======================================================================
+7) create_product_prompt()
+======================================================================
+Create a product description for:
+Name: Test Product
+Category: Test
+Price: $99.99
+Features: None listed
+
+Generate a compelling product description.
+
+======================================================================
+8) parse_api_response() - normal + empty response
+======================================================================
+Normal: 'A great product.'
+-> OK: empty response detected: API response contains an empty description.
+
+======================================================================
+9) format_output()
+======================================================================
+{'product_id': 'T1', 'name': 'Test Product', 'description': 'A great product.'}
+
+All helper tests finished.
