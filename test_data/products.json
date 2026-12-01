@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "id": "P001",
+      "productDisplayName": "Classic Navy Shirt",
+      "masterCategory": "Apparel",
+      "subCategory": "Topwear",
+      "articleType": "Shirts",
+      "baseColour": "Navy Blue",
+      "price": 49.99
+    },
+    {
+      "id": "P002",
+      "productDisplayName": "Running Sneakers",
+      "masterCategory": "Footwear",
+      "subCategory": "Shoes",
+      "articleType": "Casual Shoes",
+      "baseColour": "White",
+      "price": 89.99
+    }
+  ]
+}
