@@ -1,0 +1,3 @@
+# Lab Summary
+
+I completed Path 1 by refactoring my own product-listing workflow into reusable helper functions for JSON loading, Pydantic validation, prompt creation, API calls, response parsing, batch processing, and output saving. I improved error handling by reporting the function and location of file, validation, JSON, API, and output errors, and I added an API wrapper with controlled retries, jitter, standardized errors, and optional logging. The main challenge was coordinating validation, API failures, and batch processing without stopping the remaining products. I learned how modular design, explicit error handling, retry control, and logging make a workflow easier to test, debug, and maintain.
