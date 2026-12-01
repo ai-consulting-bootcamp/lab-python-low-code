@@ -1,0 +1,19 @@
+# Step 5 - end-to-end tests of the whole program (missing file, malformed JSON)
+# Run on Moritz' Mac, conda env "ironhack", 2026-11-28
+
+$ python product_generator_refactored.py data/missing.json; echo "Exit code: $?"
+ERROR in load_json_file(): FileNotFoundError
+  Location: File 'data/missing.json' (looked in: /Users/moritzglas/lab_low_code/lab-python-low-code)
+  Message: The file does not exist.
+  Suggestion: Check the file path and that you run the script from the repo folder.
+
+Run aborted - see the ERROR message above for what went wrong and where.
+Exit code: 1
+$ python product_generator_refactored.py data/malformed.json; echo "Exit code: $?"
+ERROR in load_json_file(): JSONDecodeError
+  Location: File 'data/malformed.json', line 7, column 7
+  Message: Expecting ',' delimiter
+  Suggestion: Check the JSON syntax at line 7 (missing comma or quote? trailing comma?).
+
+Run aborted - see the ERROR message above for what went wrong and where.
+Exit code: 1

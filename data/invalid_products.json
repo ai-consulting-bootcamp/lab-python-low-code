@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": "P101",
+      "name": "Valid Desk Lamp",
+      "category": "Home",
+      "price": 29.99,
+      "features": ["LED", "Dimmable"]
+    },
+    {
+      "id": "P102",
+      "name": "Negative Price Mouse",
+      "category": "Electronics",
+      "price": -15.00,
+      "features": ["Wireless"]
+    },
+    {
+      "id": "P103",
+      "category": "Accessories",
+      "price": 19.99,
+      "features": ["Missing name field"]
+    },
+    {
+      "id": "P104",
+      "name": "Text Price Keyboard",
+      "category": "Electronics",
+      "price": "cheap",
+      "features": ["Mechanical"]
+    }
+  ]
+}

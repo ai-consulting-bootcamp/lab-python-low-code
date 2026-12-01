@@ -1,0 +1,31 @@
+# Step 3 - first real runs of the modular pipeline (real OpenAI calls, model gpt-4o-mini, original prompt)
+# Run on Moritz' Mac, conda env "ironhack", 2026-11-28
+
+$ python product_generator_refactored.py
+Validation: 3 valid, 0 skipped (of 3 in 'data/products.json')
+[1/3] Generating description for Wireless Bluetooth Headphones (P001) ...
+[2/3] Generating description for Smart Watch (P002) ...
+[3/3] Generating description for Laptop Stand (P003) ...
+Saved 3 result(s) to 'results.json'
+# -> output saved as evidence/step3_results_valid_original_prompt.json
+
+$ python product_generator_refactored.py data/invalid_products.json results_invalid.json
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P102
+  Message: Invalid fields:
+    - price: Input should be greater than 0
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P103
+  Message: Invalid fields:
+    - name: Field required
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P104
+  Message: Invalid fields:
+    - price: Input should be a valid number, unable to parse string as a number
+  Suggestion: Fix the invalid fields above in the input JSON. This product is skipped.
+Validation: 1 valid, 3 skipped (of 4 in 'data/invalid_products.json')
+[1/1] Generating description for Valid Desk Lamp (P101) ...
+Saved 1 result(s) to 'results_invalid.json'
+# -> output saved as evidence/step3_results_invalid_original_prompt.json
