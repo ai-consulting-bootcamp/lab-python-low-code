@@ -1,0 +1,18 @@
+{
+  "products": [
+    {
+      "id": "PROD-001",
+      "name": "Pour-Over Glass Kettle",
+      "category": "Kitchen Appliances",
+      "price": 64.0,
+      "features": ["gooseneck spout", "temperature hold", "borosilicate glass"]
+    },
+    {
+      "id": "PROD-002",
+      "name": "Merino Desk Mat",
+      "category": "Workspace",
+      "price": 38.5,
+      "features": ["natural wool felt", "non-slip base", "spill-resistant"]
+    }
+  ]
+}
