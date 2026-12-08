@@ -2,4 +2,4 @@
 __pycache__/
 .pytest_cache/
 logs/
-results.json
+/results.json
