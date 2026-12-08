@@ -1,0 +1,10 @@
+{
+  "products": [
+    {
+      "id": "P001"
+      "name": "Broken File",
+      "category": "Demo",
+      "price": 10.00
+    }
+  ]
+}
