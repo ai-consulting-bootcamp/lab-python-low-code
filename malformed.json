@@ -1,0 +1,9 @@
+{
+  "products": [
+    {
+      "id": "P007",
+      "name": "Monitor"
+      "price": 199.99
+    }
+  ]
+}
