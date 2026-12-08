@@ -596,6 +596,12 @@ def test_process_products_records_an_exhausted_retry_with_the_original_hint():
     assert "ApiCallFailed" in failure["error"] and "APITimeoutError after 2 attempt(s)" in failure["error"]
     assert "timed out" in failure["error"]  # the hint comes from the original error, not the wrapper
 
+    # a network error (no connection) gets its own hint
+    wrapper, client, delays = make_wrapper([APIConnectionError(request=FAKE_REQUEST)], max_retries=0)
+    with TemporaryDirectory() as folder:
+        batch = process_products([make_product(folder)], wrapper)
+    assert "Could not reach the API" in batch.failures[0]["error"]
+
 
 # tests for main (fake client, temporary files, no API, no cost)
 import io

@@ -228,6 +228,18 @@ This is not a fair test of the prompt: the baseline used `gpt-4o`, the refactore
 | Model answer is not JSON | fake answer `not json` | retried; failure says `not valid JSON (line 1, column 1)` with the product ID; raw answer kept | section 3d |
 | Model answer has the wrong structure | fake answer without `keywords` | failure names the missing field; raw answer kept | section 3d |
 
+### Network error (no connection)
+A client that always raises `APIConnectionError`, run through `OpenAIWrapper(max_retries=1)` and `process_products` (offline). The wrapper tries twice, then the failure record says:
+```
+ERROR in process_products(): ApiCallFailed
+  Product ID: 3
+  Location: product 3 (Product 3)
+  Raised in: create_response(), line 594
+  Message: APIConnectionError after 2 attempt(s): Connection error.
+  Suggestion: Could not reach the API; check the internet connection and try again
+```
+The same case is checked in `test_process_products_records_an_exhausted_retry_with_the_original_hint` in [test_product_generator.py](test_product_generator.py).
+
 ## 6. Test result and scenario run
 Screenshot of the scenario cell (notebook section 6; the output is scrollable, this view shows the first scenarios: invalid product, missing image, API timeout; the other three are listed in section 3d):
 
@@ -251,12 +263,15 @@ Screenshots: Step 3 tests (section 3b), Step 4 `main` tests (section 3c) and the
 ## 8. One failure, limitation, or open question
 - **Limitation:** the first attempt probably still breaks the 150 to 200 word rule for every product, as in the baseline, so each product needs a retry and about twice the tokens. Asking for more words in the first prompt would save calls (open question: by how much).
 - **Limitation:** the descriptions still contain claims that cannot be known from a 60 x 80 pixel image and the product data, such as "high-quality fabric" and "available in diverse sizes".
+- **Limitation:** my `Product` model is made for the M1.05 data (integer `id`, `image_path`). The sample `products.json` from the instructions (ids like `"P001"`, no image, with `price` and `features`) is rejected: all 3 products are reported as invalid with the reasons, and none is sent to the API. Supporting it would need a text-only mode.
 - **Known gap:** `load_json_file` has no custom message for `PermissionError` or a file that is not UTF-8; Python's own error is raised.
 - **Known gap:** if the second attempt for a product raises an API error, the tokens of the first attempt are not counted.
 - **Failure I hit:** my tests first failed with `NameError` because I ran cells out of order, and the API error test could not use `httpx` because my `openai` version uses `httpx2`.
 
 ## 9. One reusable rule for the next lab
 Pass the API client into the function instead of creating it inside, so the tests can use a fake client and run for free.
+
+Evidence: 57 tests run in about 2 seconds and cost nothing. The one real run (3 products) cost about 1 cent. The wrapper in step 7 also needed no change to the API call in `generate_listing` or to any existing test, because it has the same `responses.create` call. (`process_products`, `suggest_fix` and `main` did change a little, to handle `ApiCallFailed` and to use the wrapper by default.)
 
 ## 10. Optional extras (steps 7 and 8)
 
@@ -275,7 +290,31 @@ Pass the API client into the function instead of creating it inside, so the test
 
 **Not done:** refactor of another earlier lab (M1.06).
 
+## 11. Rubric self-check (Path 1)
+Rows 1 to 21 of [rubric.md](rubric.md) apply to Path 1. Rows 22 to 29 are the Path 2 steps; I did not take Path 2.
+
+| Rubric rows | Criterion | Evidence | Status |
+|---|---|---|---|
+| 1, 8, 16 | Helper functions | Section 3b: 7 helpers, each tested alone | Done |
+| 2, 9, 17 | Modular, separate concerns | Section 3c: load, generate (the only API call), check, retry, process, save, main | Done |
+| 3, 10, 18 | Errors show WHERE | Sections 3d and 5: product ID, function, line, message, suggestion | Done |
+| 4 | Principles of the lesson | "Extract one behavior" and "keep external calls at the edge" (instructions, tips 1 and 2): `format_error`, `generate_listing` with an injected client | Done |
+| 11 | All error types handled | FileNotFoundError, JSONDecodeError, ValidationError, APIError and timeout: section 5. Network error: output shown under section 5 and tested | Done |
+| 12 | Works with the provided JSON data | Works with my M1.05 data (20 validated, 3 run end to end). The sample `products.json` is rejected (section 8) | Partly |
+| 14, 15 | Steps 1 and 2 | Sections 1 to 3: baseline kept, 9 issues, 4 priorities | Done |
+| 19 | Step 6: test | [test_product_generator.py](test_product_generator.py): 57 passed ([screenshot](proof_images/step6_pytest.png)), scenario table, before/after | Done |
+| 5, 13, 20 | Optional: API wrapper | Section 10, step 7 | Done |
+| 6, 13, 21 | Optional: logging | Section 10, step 8 | Done |
+| 7 | Optional: refactor a previous lab | Not done | Not done |
+
+## 12. Learning reflection
+1. **Refactoring:** Code is easier to maintain when a change happens in one place. The limits (60 characters, 150 to 200 words, 5 to 7 features) are constants used by both the prompt and `check_listing`, so they cannot drift apart.
+2. **Helper functions:** `format_error` is used by every error in the code, so every message has the same shape. Each helper has its own test, so I know which one broke.
+3. **Error handling:** In a batch of 20 products, "file not found" is not enough. The message names the product (`Product ID: 2`), the function and line (`encode_image_to_base64(), line 11`) and a next step. I skip the library's own frames, so the line points to my code.
+4. **Modularity:** Only `generate_listing` calls the API. One failing product no longer stops the others. In step 7, the retry wrapper fitted in without changing the API call in `generate_listing` or any existing test, because the wrapper has the same `responses.create` call.
+5. **Testing:** With a fake client, 57 tests run in about 2 seconds and cost nothing. The real run cost about 1 cent for 3 products, so I could not afford to test every case that way.
+
 ## Checklist before PR
 - [x] Export the code to `product_generator_refactored.py` and add pytest tests (step 6)
-- [ ] No API keys or secrets in any file or output
-- [ ] Notebook saved with outputs; all links above work
+- [x] No API keys or secrets in any file or output (searched all files for key patterns, none found)
+- [x] Notebook saved with outputs; all links above work (21 links checked, none missing)
