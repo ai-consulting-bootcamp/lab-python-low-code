@@ -1,0 +1,24 @@
+{
+  "products": [
+    {
+      "id": "P001",
+      "name": "Wireless Bluetooth Headphones",
+      "category": "Electronics",
+      "price": 99.99,
+      "features": ["Bluetooth 5.0", "Noise Cancelling"]
+    },
+    {
+      "id": "P002",
+      "name": "Smart Watch",
+      "category": "Wearables",
+      "price": -249.99,
+      "features": ["GPS"]
+    },
+    {
+      "id": "P003",
+      "name": "Laptop Stand",
+      "price": 49.99,
+      "features": ["Adjustable Height"]
+    }
+  ]
+}
