@@ -1,0 +1,10 @@
+{
+  "products": [
+    {
+      "id": "P201",
+      "name": "Missing Comma Speaker"
+      "category": "Electronics",
+      "price": 59.99
+    }
+  ]
+}
