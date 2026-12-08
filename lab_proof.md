@@ -23,9 +23,9 @@ Entry point for the reviewer. Supporting files sit next to this file. Path 1: re
 | 2 | Analyze: refactoring checklist with 5+ issues | Done: 9 issues, 4 priorities (section 3) |
 | 3 | Helper functions, each tested alone | Done: 7 helpers, 8 offline tests (section 3b) |
 | 4 | Modularize into 7 functions | Done: all tested offline (section 3c) |
-| 5 | Error handling: WHAT, WHERE, WHY | Partly done. Done: invalid products, missing image, API/timeout errors, rules not met, save errors. Still to do: `load_json_file` for a missing file and malformed JSON, and context for broken model answers |
-| 6 | Scenario runs and comparison with the baseline | Partly done: first run of 3 products (section 4). Scenario table not complete (section 5) |
-| 7 | Export to `product_generator_refactored.py` and pytest tests | Not done |
+| 5 | Error handling: WHAT, WHERE, WHY | Done: missing input file, malformed JSON, invalid products, missing image, API/timeout errors, broken model answers, rules not met, save errors (sections 3d and 5). Not covered: `PermissionError` and non-UTF-8 files in `load_json_file` |
+| 6 | Scenario runs and comparison with the baseline | Done: first run of 3 products (section 4), offline scenario table (section 5), and a before/after comparison on the same 3 products (section 4b) |
+| 7 | Export to `product_generator_refactored.py` and pytest tests | Not done. The tests exist in the notebook; a separate module and `test_product_generator.py` would be the next step |
 | 8 | Optional: OpenAIWrapper with retry | Not done |
 | 9 | Optional: logging | Not done |
 
@@ -135,6 +135,53 @@ ERROR in process_products(): ListingRulesNotMet
   Suggestion: Review the last listing kept in this record, or allow more attempts
 ```
 
+## 3d. Step 5 evidence: error handling
+Notebook section 5 (demo cell) and section 6 (scenario cell). Everything runs offline; nothing calls the API.
+
+Screenshot of the demo cell (notebook section 5):
+
+![Step 5 input errors](proof_images/step5_load_errors.png)
+
+Real messages (the current folder is shortened in the text below):
+```
+--- load_json_file('missing.json') raised FileNotFoundError
+ERROR in load_json_file(): FileNotFoundError
+  Location: file 'missing.json'
+  Raised in: load_json_file(), line 17
+  Message: no such file (current folder: <lab folder>)
+  Suggestion: Check the path and the file name
+
+--- load_json_file('malformed.json') raised InputJSONError
+ERROR in load_json_file(): JSONDecodeError
+  Location: file 'malformed.json', line 7, column 7
+  Raised in: load_json_file(), line 18
+  Message: Expecting ',' delimiter; line 7 reads: '"price": 10.0,'
+  Suggestion: Check the JSON syntax at line 7; a missing comma or quote just before it is common
+```
+`malformed.json` has a missing comma at the end of line 6. The decoder gives up at the start of line 7, so the message names line 7 and shows that line.
+
+```
+=== model answer is not JSON
+ERROR in process_products(): ListingRulesNotMet
+  Product ID: 1
+  Location: product 1 (Product 1)
+  Message: still broken after 2 attempt(s): answer could not be parsed: not valid JSON (line 1, column 1: Expecting value)
+  Suggestion: Review the last listing kept in this record, or allow more attempts
+
+=== model answer has the wrong structure
+ERROR in process_products(): ListingRulesNotMet
+  Product ID: 1
+  Location: product 1 (Product 1)
+  Message: still broken after 2 attempt(s): answer could not be parsed: listing has the wrong structure (keywords: Field required)
+  Suggestion: Review the last listing kept in this record, or allow more attempts
+```
+A failure record also keeps the last raw answer (`raw_answer`, up to 1,000 characters).
+
+Changes made during step 5:
+- `format_error` first reported `raw_decode(), line 361` (inside Python's `json` module). It now skips standard-library frames as well as installed packages, so it reports a line of my own code.
+- Python appends `: line 7 column 7 (char 119)` to every `JSONDecodeError` text. A small subclass, `InputJSONError`, prints only my report.
+- Tests: 5 new tests for `load_json_file` and `describe_parse_error` ("step 5 helper tests passed"), 2 new tests for `generate_checked`, 1 for the loader, and one new assertion for the failure record.
+
 ## 4. Run with input and evidence
 - **Command (notebook cell):** `batch = main(limit=3)` with `MODEL = "gpt-4o-mini"`.
 - **Input:** [products_m105.json](products_m105.json), 20 products with images in `product_images/`; the first 3 were processed.
@@ -155,6 +202,19 @@ gpt-4o 624
 `gpt-4o-mini` counts the image as many more tokens, but costs much less per token; the run cost about 1 cent. 53,469 divided by 8,855 is about 6 calls, so each product probably needed 2 attempts (my inference; attempts were not logged).
 - **Baseline for comparison:** 20 listings and 15,105 tokens in Step 6 (0 of 20 descriptions at 150 to 200 words); 18 of 20 passing every check and 32,068 tokens in Challenge 4. The baseline used `gpt-4o`, so token totals are not directly comparable.
 
+## 4b. Before vs after on the same 3 products
+Notebook section 6 (comparison cell, offline) and section 7 (observations). The baseline result files are copied next to this file: [baseline_listings.json](baseline_listings.json) (Step 6, first attempt) and [baseline_listings_improved.json](baseline_listings_improved.json) (Challenge 4, with retry).
+
+| ID | Baseline first attempt | Baseline with retry | Refactored run |
+|---|---|---|---|
+| 15970 | 111 words, fails | 166 words, passes | 160 words, passes |
+| 39386 | 117 words, fails | 158 words, passes | 161 words, passes |
+| 59263 | 126 words, fails | 165 words, passes | 155 words, passes |
+
+Over all 20 baseline products, 0 pass the same checks on the first attempt and 18 pass with the retry. The refactored code was run on 3 products only.
+
+This is not a fair test of the prompt: the baseline used `gpt-4o`, the refactored run used `gpt-4o-mini`, the prompt changed, and I did not log how many attempts each product needed. What is better is the code: failures carry product ID, function, line and traceback, a failed listing cannot look like a passed one, the limits are written once, and every function is testable without the API.
+
 ## 5. Error scenarios
 | Scenario | Input | Result | Evidence |
 |---|---|---|---|
@@ -164,11 +224,16 @@ gpt-4o 624
 | Rules not met after retries | answers with 100-word descriptions | recorded as `ListingRulesNotMet`; last listing kept | section 3c |
 | Bug in my own code | fake client raises `ValueError` | not caught; stops the run | test `test_process_products_does_not_hide_bugs` |
 | Bad save path or value | no folder, or a set in the data | `OSError`/`TypeError` naming the function and path; nothing written for a bad value | test `test_save_results_...` |
-| Missing input file | `missing.json` | not done yet | |
-| Malformed JSON | `malformed.json` | not done yet | |
-| Broken model answer with product context | invalid JSON in an answer | retried as a problem; no product-specific message yet | `test_generate_checked_retries_when_the_answer_cannot_be_parsed` |
+| Missing input file | `missing.json` | `FileNotFoundError` with function, path and current folder | section 3d |
+| Malformed JSON | `malformed.json` | `JSONDecodeError` with line 7, column 7 and the text of that line | section 3d |
+| Model answer is not JSON | fake answer `not json` | retried; failure says `not valid JSON (line 1, column 1)` with the product ID; raw answer kept | section 3d |
+| Model answer has the wrong structure | fake answer without `keywords` | failure names the missing field; raw answer kept | section 3d |
 
-## 6. Test result
+## 6. Test result and scenario run
+Screenshot of the scenario cell (notebook section 6; the output is scrollable, this view shows the first scenarios: invalid product, missing image, API timeout; the other three are listed in section 3d):
+
+![Step 6 failure scenarios](proof_images/step6_scenarios.png)
+
 All tests are in the notebook and print their `passed` lines (sections 3b and 3c). They need no API key and cost nothing. Run with Restart, then Run All.
 
 Screenshots: Step 3 tests (section 3b), Step 4 `main` tests (section 3c) and the `main(limit=3)` run (section 4).
@@ -187,6 +252,7 @@ Screenshots: Step 3 tests (section 3b), Step 4 `main` tests (section 3c) and the
 ## 8. One failure, limitation, or open question
 - **Limitation:** the first attempt probably still breaks the 150 to 200 word rule for every product, as in the baseline, so each product needs a retry and about twice the tokens. Asking for more words in the first prompt would save calls (open question: by how much).
 - **Limitation:** the descriptions still contain claims that cannot be known from a 60 x 80 pixel image and the product data, such as "high-quality fabric" and "available in diverse sizes".
+- **Known gap:** `load_json_file` has no custom message for `PermissionError` or a file that is not UTF-8; Python's own error is raised.
 - **Known gap:** if the second attempt for a product raises an API error, the tokens of the first attempt are not counted.
 - **Failure I hit:** my tests first failed with `NameError` because I ran cells out of order, and the API error test could not use `httpx` because my `openai` version uses `httpx2`.
 
@@ -199,7 +265,6 @@ Pass the API client into the function instead of creating it inside, so the test
 - [ ] Refactor of another earlier lab (M1.06)
 
 ## Checklist before PR
-- [ ] Finish step 5 (missing file, malformed JSON) and the scenario table
 - [ ] Export the code to `product_generator_refactored.py` and add pytest tests (step 7)
 - [ ] No API keys or secrets in any file or output
 - [ ] Notebook saved with outputs; all links above work
