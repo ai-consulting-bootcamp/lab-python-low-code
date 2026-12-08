@@ -1,0 +1,10 @@
+$ python product_generator.py nope.json
+2026-12-08 14:39:32,312 - product_generator - INFO - Log file: logs/product_generator_20261208_143932.log
+2026-12-08 14:39:32,312 - product_generator - INFO - Loading JSON from nope.json
+2026-12-08 14:39:32,312 - product_generator - ERROR - ERROR in load_json_file(): FileNotFoundError
+  Location: File 'nope.json' not found (current directory: /Users/simondeichsel/gits/ironhack/week2/day-2/lab-python-low-code-ironhack-fork)
+  Raised at: product_generator.py:147 in load_json_file()
+  Message: [Errno 2] No such file or directory: 'nope.json'
+  Suggestion: Check that the file path is correct and the file exists
+2026-12-08 14:39:32,312 - product_generator - ERROR - Run aborted: FileNotFoundError (see the ERROR block above)
+exit code: 1

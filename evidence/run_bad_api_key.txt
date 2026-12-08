@@ -1,0 +1,14 @@
+$ env OPENAI_API_KEY=sk-invalid-key-for-testing python product_generator.py products.json -o evidence/should_not_exist.json
+2026-12-08 14:39:35,670 - product_generator - INFO - Log file: logs/product_generator_20261208_143935.log
+2026-12-08 14:39:35,670 - product_generator - INFO - Loading JSON from products.json
+2026-12-08 14:39:35,671 - product_generator - INFO - Validated 3 of 3 products (0 skipped)
+2026-12-08 14:39:35,692 - product_generator - INFO - Generating description for Wireless Bluetooth Headphones (ID: P001)
+2026-12-08 14:39:36,466 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-08 14:39:36,475 - product_generator - ERROR - ERROR in generate_description(): AuthenticationError
+  Location: Product: Wireless Bluetooth Headphones (ID: P001), model: gpt-4o-mini
+  Raised at: _base_client.py:1253 in request()
+  Message: [status 401] Error code: 401 - Incorrect API key provided: sk-inval**************ting. You can find your API key at https://platform.openai.com/account/api-keys.
+  Suggestion: Check OPENAI_API_KEY in your .env file
+2026-12-08 14:39:36,476 - product_generator - ERROR - Fatal API error: stopping, the remaining products would fail too
+2026-12-08 14:39:36,476 - product_generator - ERROR - Run aborted: AuthenticationError (see the ERROR block above)
+exit code: 1

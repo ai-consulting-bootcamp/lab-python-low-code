@@ -1,0 +1,29 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.6, pytest-9.2.0, pluggy-1.7.0 -- /opt/anaconda3/envs/ironhack-01/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/simondeichsel/gits/ironhack/week2/day-2/lab-python-low-code-ironhack-fork
+plugins: platformdirs-4.14.4, anyio-4.16.0
+collecting ... collected 20 items
+
+test_product_generator.py::test_load_valid_file PASSED                   [  5%]
+test_product_generator.py::test_missing_file_reports_path PASSED         [ 10%]
+test_product_generator.py::test_malformed_json_reports_line_and_column PASSED [ 15%]
+test_product_generator.py::test_wrong_top_level_key_is_not_silent PASSED [ 20%]
+test_product_generator.py::test_validate_valid_product PASSED            [ 25%]
+test_product_generator.py::test_negative_price_names_the_field PASSED    [ 30%]
+test_product_generator.py::test_invalid_file_keeps_valid_products_and_counts_skipped PASSED [ 35%]
+test_product_generator.py::test_prompt_contains_product_details PASSED   [ 40%]
+test_product_generator.py::test_parse_api_response_ok PASSED             [ 45%]
+test_product_generator.py::test_parse_api_response_empty_is_an_error PASSED [ 50%]
+test_product_generator.py::test_format_output PASSED                     [ 55%]
+test_product_generator.py::test_wrapper_retries_temporary_errors_then_succeeds PASSED [ 60%]
+test_product_generator.py::test_wrapper_gives_up_after_max_retries PASSED [ 65%]
+test_product_generator.py::test_wrapper_does_not_retry_auth_errors PASSED [ 70%]
+test_product_generator.py::test_api_error_reports_product_and_status PASSED [ 75%]
+test_product_generator.py::test_one_failing_product_does_not_stop_the_run PASSED [ 80%]
+test_product_generator.py::test_auth_error_stops_the_whole_run PASSED    [ 85%]
+test_product_generator.py::test_end_to_end_with_fake_api PASSED          [ 90%]
+test_product_generator.py::test_save_results_to_unwritable_path_reports_where PASSED [ 95%]
+test_product_generator.py::test_partial_failure_exit_code_is_nonzero PASSED [100%]
+
+============================== 20 passed in 0.28s ==============================

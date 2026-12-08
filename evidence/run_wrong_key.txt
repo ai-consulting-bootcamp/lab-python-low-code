@@ -1,0 +1,10 @@
+$ python product_generator.py data/wrong_key.json
+2026-12-08 14:39:32,891 - product_generator - INFO - Log file: logs/product_generator_20261208_143932.log
+2026-12-08 14:39:32,892 - product_generator - INFO - Loading JSON from data/wrong_key.json
+2026-12-08 14:39:32,892 - product_generator - ERROR - ERROR in extract_product_list(): KeyError
+  Location: File 'data/wrong_key.json', top level
+  Raised at: product_generator.py:200 in extract_product_list()
+  Message: missing key 'products' (found keys: ['items'])
+  Suggestion: Add a 'products' key containing a list of products
+2026-12-08 14:39:32,892 - product_generator - ERROR - Run aborted: KeyError (see the ERROR block above)
+exit code: 1

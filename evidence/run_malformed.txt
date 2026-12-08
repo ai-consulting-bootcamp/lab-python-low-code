@@ -1,0 +1,10 @@
+$ python product_generator.py data/malformed.json
+2026-12-08 14:39:32,600 - product_generator - INFO - Log file: logs/product_generator_20261208_143932.log
+2026-12-08 14:39:32,600 - product_generator - INFO - Loading JSON from data/malformed.json
+2026-12-08 14:39:32,600 - product_generator - ERROR - ERROR in load_json_file(): JSONDecodeError
+  Location: File 'data/malformed.json', line 7, column 7
+  Raised at: decoder.py:361 in raw_decode()
+  Message: Expecting ',' delimiter
+  Suggestion: Check JSON syntax at line 7 (missing comma, quote or bracket?)
+2026-12-08 14:39:32,600 - product_generator - ERROR - Run aborted: JSONDecodeError (see the ERROR block above)
+exit code: 1

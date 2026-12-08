@@ -1,0 +1,36 @@
+$ env OPENAI_BASE_URL=http://127.0.0.1:9/v1 python product_generator.py products.json -o evidence/results_network_error.json
+2026-12-08 14:39:43,219 - product_generator - INFO - Log file: logs/product_generator_20261208_143943.log
+2026-12-08 14:39:43,219 - product_generator - INFO - Loading JSON from products.json
+2026-12-08 14:39:43,219 - product_generator - INFO - Validated 3 of 3 products (0 skipped)
+2026-12-08 14:39:43,241 - product_generator - INFO - Generating description for Wireless Bluetooth Headphones (ID: P001)
+2026-12-08 14:39:43,261 - product_generator - WARNING - OpenAIWrapper.complete(): APIConnectionError on attempt 1/3; retrying in 1s
+2026-12-08 14:39:44,268 - product_generator - WARNING - OpenAIWrapper.complete(): APIConnectionError on attempt 2/3; retrying in 2s
+2026-12-08 14:39:46,278 - product_generator - ERROR - ERROR in generate_description(): APIConnectionError
+  Location: Product: Wireless Bluetooth Headphones (ID: P001), model: gpt-4o-mini
+  Raised at: _base_client.py:1223 in request()
+  Message: [status no connection] Connection error.
+  Suggestion: Network problem; check your internet connection and retry
+2026-12-08 14:39:46,279 - product_generator - INFO - Generating description for Smart Watch (ID: P002)
+2026-12-08 14:39:46,281 - product_generator - WARNING - OpenAIWrapper.complete(): APIConnectionError on attempt 1/3; retrying in 1s
+2026-12-08 14:39:47,291 - product_generator - WARNING - OpenAIWrapper.complete(): APIConnectionError on attempt 2/3; retrying in 2s
+2026-12-08 14:39:49,296 - product_generator - ERROR - ERROR in generate_description(): APIConnectionError
+  Location: Product: Smart Watch (ID: P002), model: gpt-4o-mini
+  Raised at: _base_client.py:1223 in request()
+  Message: [status no connection] Connection error.
+  Suggestion: Network problem; check your internet connection and retry
+2026-12-08 14:39:49,297 - product_generator - INFO - Generating description for Laptop Stand (ID: P003)
+2026-12-08 14:39:49,299 - product_generator - WARNING - OpenAIWrapper.complete(): APIConnectionError on attempt 1/3; retrying in 1s
+2026-12-08 14:39:50,307 - product_generator - WARNING - OpenAIWrapper.complete(): APIConnectionError on attempt 2/3; retrying in 2s
+2026-12-08 14:39:52,314 - product_generator - ERROR - ERROR in generate_description(): APIConnectionError
+  Location: Product: Laptop Stand (ID: P003), model: gpt-4o-mini
+  Raised at: _base_client.py:1223 in request()
+  Message: [status no connection] Connection error.
+  Suggestion: Network problem; check your internet connection and retry
+2026-12-08 14:39:52,315 - product_generator - INFO - Generated 0 descriptions, 3 failed
+2026-12-08 14:39:52,316 - product_generator - INFO - Saved 0 results to evidence/results_network_error.json
+2026-12-08 14:39:52,316 - product_generator - WARNING - Not generated: P001 -> APIConnectionError: Connection error.
+2026-12-08 14:39:52,316 - product_generator - WARNING - Not generated: P002 -> APIConnectionError: Connection error.
+2026-12-08 14:39:52,316 - product_generator - WARNING - Not generated: P003 -> APIConnectionError: Connection error.
+2026-12-08 14:39:52,316 - product_generator - INFO - Done: 0 descriptions written to evidence/results_network_error.json
+2026-12-08 14:39:52,316 - product_generator - ERROR - 3 product(s) failed; exiting with code 2
+exit code: 2
