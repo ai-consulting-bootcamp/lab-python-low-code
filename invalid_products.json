@@ -1,0 +1,31 @@
+{
+  "products": [
+    {
+      "id": "P101",
+      "name": "Valid Control Product",
+      "category": "Accessories",
+      "price": 19.99,
+      "features": ["Control case: should pass"]
+    },
+    {
+      "id": "P102",
+      "name": "Negative Price Gadget",
+      "category": "Electronics",
+      "price": -5.0,
+      "features": ["Price must be positive"]
+    },
+    {
+      "id": "P103",
+      "name": "Missing Category Gadget",
+      "price": 29.99,
+      "features": ["category field is missing"]
+    },
+    {
+      "id": "P104",
+      "name": "Wrong Type Price",
+      "category": "Electronics",
+      "price": "cheap",
+      "features": ["price is not a number"]
+    }
+  ]
+}
