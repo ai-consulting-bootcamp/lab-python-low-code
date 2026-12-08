@@ -1,0 +1,28 @@
+$ python product_generator.py data/invalid_products.json -o evidence/results_invalid_input.json
+2026-12-08 14:39:33,182 - product_generator - INFO - Log file: logs/product_generator_20261208_143933.log
+2026-12-08 14:39:33,182 - product_generator - INFO - Loading JSON from data/invalid_products.json
+2026-12-08 14:39:33,182 - product_generator - ERROR - ERROR in validate_product_data(): ValidationError
+  Location: products[1], product ID: P102
+  Raised at: main.py:280 in __init__()
+  Message: 1 invalid field(s):
+    - price: Value error, Price must be positive (got -15.0)
+  Suggestion: Fix the invalid fields above; this product is skipped
+2026-12-08 14:39:33,182 - product_generator - ERROR - ERROR in validate_product_data(): ValidationError
+  Location: products[2], product ID: P103
+  Raised at: main.py:280 in __init__()
+  Message: 2 invalid field(s):
+    - name: Field required (got {'id': 'P103', 'category': 'Office', 'price': 'cheap'})
+    - price: Input should be a valid number, unable to parse string as a number (got 'cheap')
+  Suggestion: Fix the invalid fields above; this product is skipped
+2026-12-08 14:39:33,182 - product_generator - ERROR - ERROR in validate_product_data(): TypeError
+  Location: products[3]
+  Raised at: product_generator.py:218 in validate_product_data()
+  Message: expected an object, got str
+  Suggestion: Each product must be a JSON object
+2026-12-08 14:39:33,182 - product_generator - INFO - Validated 1 of 4 products (3 skipped)
+2026-12-08 14:39:33,204 - product_generator - INFO - Generating description for Desk Lamp (ID: P101)
+2026-12-08 14:39:35,280 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:39:35,293 - product_generator - INFO - Generated 1 descriptions, 0 failed
+2026-12-08 14:39:35,294 - product_generator - INFO - Saved 1 results to evidence/results_invalid_input.json
+2026-12-08 14:39:35,294 - product_generator - INFO - Done: 1 descriptions written to evidence/results_invalid_input.json
+exit code: 0

@@ -1,0 +1,10 @@
+{
+  "products": [
+    {
+      "id": "P201",
+      "name": "Coffee Grinder",
+      "price": 39.99
+      "category": "Kitchen"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+2026-12-08 14:39:26,416 - product_generator - INFO - Log file: logs/product_generator_20261208_143926.log
+2026-12-08 14:39:26,417 - product_generator - INFO - Loading JSON from products.json
+2026-12-08 14:39:26,417 - product_generator - INFO - Validated 3 of 3 products (0 skipped)
+2026-12-08 14:39:26,450 - product_generator - INFO - Generating description for Wireless Bluetooth Headphones (ID: P001)
+2026-12-08 14:39:28,047 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:39:28,057 - product_generator - INFO - Generating description for Smart Watch (ID: P002)
+2026-12-08 14:39:30,088 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:39:30,095 - product_generator - INFO - Generating description for Laptop Stand (ID: P003)
+2026-12-08 14:39:31,924 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 14:39:31,927 - product_generator - INFO - Generated 3 descriptions, 0 failed
+2026-12-08 14:39:31,929 - product_generator - INFO - Saved 3 results to evidence/results.json
+2026-12-08 14:39:31,930 - product_generator - INFO - Done: 3 descriptions written to evidence/results.json
