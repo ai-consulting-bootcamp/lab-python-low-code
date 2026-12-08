@@ -7,7 +7,7 @@ Entry point for the reviewer. Supporting files sit next to this file. Path 1: re
 - Input for the refactored run: [products_m105.json](products_m105.json) and [product_images/](product_images/) (the 20 products from M1.05)
 - Output of the run: [listings_refactored.json](listings_refactored.json), [failures_refactored.json](failures_refactored.json)
 - Other test data: [products.json](products.json), [invalid_products.json](invalid_products.json), [malformed.json](malformed.json) (not yet adapted to the M1.05 fields)
-- Refactored module and pytest file: [product_generator_refactored.py](product_generator_refactored.py), [test_product_generator.py](test_product_generator.py) (46 offline tests, run with `python -m pytest test_product_generator.py -v`)
+- Refactored module and pytest file: [product_generator_refactored.py](product_generator_refactored.py), [test_product_generator.py](test_product_generator.py) (57 offline tests, run with `python -m pytest test_product_generator.py -v`)
 - Instructions / rubric: [instructions.md](instructions.md), [rubric.md](rubric.md)
 
 ## 1. Lab goal and artifact changed
@@ -24,10 +24,9 @@ Entry point for the reviewer. Supporting files sit next to this file. Path 1: re
 | 3 | Helper functions, each tested alone | Done: 7 helpers, 8 offline tests (section 3b) |
 | 4 | Modularize into 7 functions | Done: all tested offline (section 3c) |
 | 5 | Error handling: WHAT, WHERE, WHY | Done: missing input file, malformed JSON, invalid products, missing image, API/timeout errors, broken model answers, rules not met, save errors (sections 3d and 5). Not covered: `PermissionError` and non-UTF-8 files in `load_json_file` |
-| 6 | Scenario runs and comparison with the baseline | Done: first run of 3 products (section 4), offline scenario table (section 5), and a before/after comparison on the same 3 products (section 4b) |
-| 7 | Export to `product_generator_refactored.py` and pytest tests | Done: the notebook functions are exported to [product_generator_refactored.py](product_generator_refactored.py) (run with `python product_generator_refactored.py --limit 3`) and the notebook tests to [test_product_generator.py](test_product_generator.py): 46 passed in pytest, offline, with a fake client (screenshot: [proof_images/step7_pytest.png](proof_images/step7_pytest.png)) |
-| 8 | Optional: OpenAIWrapper with retry | Not done |
-| 9 | Optional: logging | Not done |
+| 6 | Test the refactored code: scenario runs, baseline comparison, module and pytest file | Done: first run of 3 products (section 4), offline scenario table (section 5), before/after comparison (section 4b). The code is exported to [product_generator_refactored.py](product_generator_refactored.py) (run with `python product_generator_refactored.py --limit 3`) and the tests to [test_product_generator.py](test_product_generator.py): 57 passed in pytest, offline, with a fake client (screenshot: [proof_images/step6_pytest.png](proof_images/step6_pytest.png)) |
+| 7 | Optional: `OpenAIWrapper` with retry and backoff | Done: retries temporary errors with doubling waits, one standard `ApiCallFailed` error, 6 offline tests (section 10) |
+| 8 | Optional: logging | Done: file and console handlers, progress, API calls and retries logged, 5 offline tests (section 10) |
 
 ## 3. Refactoring checklist (issues found in the M1.05 code)
 Line numbers refer to the baseline notebook file.
@@ -259,12 +258,24 @@ Screenshots: Step 3 tests (section 3b), Step 4 `main` tests (section 3c) and the
 ## 9. One reusable rule for the next lab
 Pass the API client into the function instead of creating it inside, so the tests can use a fake client and run for free.
 
-## 10. Optional extras
-- [ ] OpenAIWrapper with retry and backoff
-- [ ] Logging
-- [ ] Refactor of another earlier lab (M1.06)
+## 10. Optional extras (steps 7 and 8)
+
+**Step 7, `OpenAIWrapper`** (in the notebook before `main()`, and in the module):
+- It has the same `responses.create(...)` call as the OpenAI client, so `generate_listing` and the existing tests did not change. `main()` uses it by default.
+- It retries only temporary errors (timeout, connection, rate limit, server error) and waits 1 s, 2 s, 4 s between tries. Other API errors (wrong model, bad request) are not retried.
+- Both outcomes end in one error type, `ApiCallFailed`, with the number of tries and the original error. `process_products` records it in `failures_refactored.json` with the hint of the original error.
+- There is no `api_key` parameter: the key is read from the environment, as in my other code. The library's own retries are switched off (`max_retries=0`) so only the wrapper retries.
+- Evidence: the demo in notebook section 7 (waits `[1.0, 2.0]`, then "gave up after 3 attempt(s)") and 6 offline tests.
+
+**Step 8, logging** (`setup_logging()` in the notebook section 8 and the module):
+- The file `product_generator.log` gets everything (debug and up), the console only warnings and errors. `*.log` is in `.gitignore`.
+- It logs file loading, validation counts, each API call and reply (product ID, model, tokens), retries, progress "product 2 of 20" and failures. It never logs the key, the prompt or the image data (tests check this, also for file paths: they show `~` instead of the home folder).
+- `setup_logging()` runs only in the script and in the notebook demo, so the tests do not create log files.
+- Evidence: the log lines printed by the demo cell in notebook section 8 and 5 offline tests.
+
+**Not done:** refactor of another earlier lab (M1.06).
 
 ## Checklist before PR
-- [x] Export the code to `product_generator_refactored.py` and add pytest tests (step 7)
+- [x] Export the code to `product_generator_refactored.py` and add pytest tests (step 6)
 - [ ] No API keys or secrets in any file or output
 - [ ] Notebook saved with outputs; all links above work

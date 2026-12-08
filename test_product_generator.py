@@ -5,9 +5,10 @@ Run from this folder:  python -m pytest test_product_generator.py -v
 from pathlib import Path
 
 import pytest
-from openai import APITimeoutError
+from openai import APIConnectionError, APIError, APITimeoutError
 
 from product_generator_refactored import (
+    ApiCallFailed,
     ApiReply,
     DESCRIPTION_MAX_WORDS,
     DESCRIPTION_MIN_WORDS,
@@ -16,6 +17,7 @@ from product_generator_refactored import (
     KEYWORDS_MAX,
     KEYWORDS_MIN,
     MODEL,
+    OpenAIWrapper,
     Product,
     RAW_ANSWER_MAX_CHARS,
     RETRY_WORD_TARGET,
@@ -35,6 +37,7 @@ from product_generator_refactored import (
     parse_api_response,
     process_products,
     save_results,
+    setup_logging,
     validate_product_data,
 )
 
@@ -525,6 +528,75 @@ def test_save_results_bad_path_names_the_function_and_path():
     assert "ERROR in save_results()" in str(error) and "no_such_folder" in str(error)
 
 
+# tests for OpenAIWrapper (fake client that fails on purpose, no real waiting, no API, no cost)
+class FlakyClient:
+    """Raises the given errors one by one, then answers like FakeClient."""
+
+    def __init__(self, errors, text="the answer"):
+        self.errors = list(errors)
+        self.attempts = 0
+        self.responses = SimpleNamespace(create=self._create)
+        self._ok = FakeClient(text=text)
+
+    def _create(self, **kwargs):
+        self.attempts += 1
+        if self.errors:
+            raise self.errors.pop(0)
+        return self._ok._create(**kwargs)
+
+
+FAKE_REQUEST = SimpleNamespace(method="POST", url="https://example.com/v1/responses", headers={})
+
+
+def make_wrapper(errors, max_retries=3):
+    delays = []
+    client = FlakyClient(errors)
+    return OpenAIWrapper(client=client, max_retries=max_retries, base_delay=1.0, sleep=delays.append), client, delays
+
+
+def test_wrapper_without_errors_calls_once_and_never_waits():
+    wrapper, client, delays = make_wrapper([])
+    assert wrapper.responses.create(model="m").output_text == "the answer"
+    assert client.attempts == 1 and delays == []
+
+
+def test_wrapper_retries_temporary_errors_with_doubling_waits():
+    wrapper, client, delays = make_wrapper([APITimeoutError(request=FAKE_REQUEST), APIConnectionError(request=FAKE_REQUEST)])
+    assert wrapper.responses.create(model="m").output_text == "the answer"
+    assert client.attempts == 3 and delays == [1.0, 2.0]
+
+
+def test_wrapper_gives_up_after_max_retries_with_one_standard_error():
+    errors = [APITimeoutError(request=FAKE_REQUEST) for _ in range(5)]
+    wrapper, client, delays = make_wrapper(errors, max_retries=2)
+    error = expect_error(ApiCallFailed, wrapper.responses.create, model="m")
+    assert error.attempts == 3 and client.attempts == 3 and delays == [1.0, 2.0]
+    assert isinstance(error.last_error, APITimeoutError) and error.__cause__ is error.last_error
+    assert "APITimeoutError after 3 attempt(s)" in str(error)
+
+
+def test_wrapper_does_not_retry_errors_that_retrying_cannot_fix():
+    wrapper, client, delays = make_wrapper([APIError("wrong model name", request=FAKE_REQUEST, body=None)])
+    error = expect_error(ApiCallFailed, wrapper.responses.create, model="m")
+    assert error.attempts == 1 and client.attempts == 1 and delays == []
+    assert "not retried" in str(error)
+
+
+def test_wrapper_rejects_a_negative_retry_count():
+    expect_error(ValueError, OpenAIWrapper, client=FlakyClient([]), max_retries=-1)
+
+
+def test_process_products_records_an_exhausted_retry_with_the_original_hint():
+    errors = [APITimeoutError(request=FAKE_REQUEST) for _ in range(2)]
+    wrapper, client, delays = make_wrapper(errors, max_retries=1)
+    with TemporaryDirectory() as folder:
+        batch = process_products([make_product(folder)], wrapper)
+    failure = batch.failures[0]
+    assert batch.results == [] and failure["kind"] == "exception"
+    assert "ApiCallFailed" in failure["error"] and "APITimeoutError after 2 attempt(s)" in failure["error"]
+    assert "timed out" in failure["error"]  # the hint comes from the original error, not the wrapper
+
+
 # tests for main (fake client, temporary files, no API, no cost)
 import io
 from contextlib import redirect_stdout
@@ -574,3 +646,86 @@ def test_main_with_no_valid_products_makes_no_api_call_and_says_why():
             batch = main(input_path, Path(folder) / "out.json", Path(folder) / "f.json", api_client=client)
     assert batch.results == [] and client.calls == []
     assert "NoValidProducts" in buffer.getvalue() and not (Path(folder) / "out.json").exists()
+
+
+# tests for logging (plain handler that collects the records, no log file needed)
+import logging
+from contextlib import contextmanager
+
+
+@contextmanager
+def captured_logs():
+    """Collect what product_generator logs, at every level, while the block runs."""
+    records = []
+
+    class Collector(logging.Handler):
+        def emit(self, record):
+            records.append(record)
+
+    log = logging.getLogger("product_generator")
+    handler, old_level = Collector(), log.level
+    log.addHandler(handler)
+    log.setLevel(logging.DEBUG)
+    try:
+        yield records
+    finally:
+        log.removeHandler(handler)
+        log.setLevel(old_level)
+
+
+def test_process_products_logs_progress_and_failures_with_product_ids():
+    wrapper, client, delays = make_wrapper([APITimeoutError(request=FAKE_REQUEST)], max_retries=0)
+    with TemporaryDirectory() as folder, captured_logs() as records:
+        process_products([make_product(folder)], wrapper)
+    lines = [f"{r.levelname} {r.getMessage()}" for r in records]
+    assert any(line.startswith("INFO Processing product 1 (1 of 1)") for line in lines)
+    assert any(line.startswith("ERROR Product 1 failed: ApiCallFailed") for line in lines)
+
+
+def test_wrapper_logs_each_retry_as_a_warning():
+    wrapper, client, delays = make_wrapper([APITimeoutError(request=FAKE_REQUEST)])
+    with captured_logs() as records:
+        wrapper.responses.create(model="m")
+    warnings = [r.getMessage() for r in records if r.levelno == logging.WARNING]
+    assert len(warnings) == 1 and "APITimeoutError" in warnings[0] and "waiting 1.0 s" in warnings[0]
+
+
+def test_log_lines_never_contain_the_prompt_or_the_image_data():
+    client = FakeClient(text="the answer")
+    with TemporaryDirectory() as folder, captured_logs() as records:
+        generate_listing(make_product(folder), client)
+    text = " ".join(r.getMessage() for r in records)
+    assert "API call: product 1" in text and "API reply: product 1" in text
+    assert "base64" not in text and "Turtle Check Shirt" not in text  # no prompt, no image data
+    assert max(len(r.getMessage()) for r in records) < 300
+
+
+def test_logged_paths_do_not_contain_the_home_folder():
+    with TemporaryDirectory(dir=Path.home()) as folder:  # a folder under the home folder, like Windows temp folders
+        path = Path(folder) / "products_test.json"
+        path.write_text(json.dumps([{"id": 1, "name": "", "category": "x"}, "not an object"]), encoding="utf-8")
+        with captured_logs() as records, redirect_stdout(io.StringIO()):
+            load_and_validate_products(path)
+    text = " ".join(r.getMessage() for r in records)
+    assert "Skipped invalid product" in text and "Skipped item" in text
+    assert str(Path.home()).lower() not in text.lower()  # the user name must not appear in the log
+
+
+def test_setup_logging_writes_a_file_and_does_not_duplicate_lines():
+    log = logging.getLogger("product_generator")
+    old_handlers, old_level, old_propagate = list(log.handlers), log.level, log.propagate
+    for handler in old_handlers:
+        log.removeHandler(handler)
+    try:
+        with TemporaryDirectory() as folder:
+            path = Path(folder) / "test.log"
+            setup_logging(path); setup_logging(path)  # twice on purpose
+            log.info("hello from the test")
+            for handler in list(log.handlers):
+                handler.flush(); log.removeHandler(handler); handler.close()
+            content = path.read_text(encoding="utf-8")
+    finally:
+        for handler in old_handlers:
+            log.addHandler(handler)
+        log.setLevel(old_level); log.propagate = old_propagate
+    assert content.count("hello from the test") == 1 and "INFO" in content

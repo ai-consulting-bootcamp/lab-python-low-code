@@ -4,10 +4,11 @@ Reads products from a JSON file, asks an OpenAI vision model for a listing per p
 checks the listing against the rules, retries once with guidance, and saves listings and failures.
 
 The API client is passed in (see main()), so the logic can be tested with a fake client.
-Run:  python product_generator_refactored.py --limit 3
+Run:  python product_generator_refactored.py --limit 3   (writes product_generator.log)
 """
 import base64
 import json
+import logging
 import os
 import sys
 import time
@@ -15,12 +16,13 @@ import traceback
 from pathlib import Path
 from typing import Dict, List, Optional
 
-from openai import OpenAI, APIError, APIConnectionError, APITimeoutError
+from openai import OpenAI, APIError, APIConnectionError, APITimeoutError, InternalServerError, RateLimitError
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 MODEL = "gpt-4o-mini"
 INPUT_PATH = "products_m105.json"
 OUTPUT_PATH = "listings_refactored.json"
+logger = logging.getLogger("product_generator")  # handlers are set up by setup_logging(), not at import
 # The API key is read from the OPENAI_API_KEY environment variable when OpenAI() is created.
 
 
@@ -271,6 +273,7 @@ def load_and_validate_products(json_path: str | Path) -> List[Product]:
     Invalid products are reported by validate_product_data (product, fields, values)
     and skipped, so one bad product does not stop the others.
     """
+    logger.info("Loading products from %s", hide_home(Path(json_path)))  # hide_home: no user name in logs
     data = load_json_file(json_path)
     items = data.get("products") if isinstance(data, dict) else data
 
@@ -290,11 +293,15 @@ def load_and_validate_products(json_path: str | Path) -> List[Product]:
                 f"item is {type(item).__name__}, expected an object with id, name, category, image_path",
                 "Check the JSON structure at this position",
             ))
+            logger.warning("Skipped item at %s: not an object", hide_home(Path(json_path)) + f", item {position}")
             continue
         product = validate_product_data(item, source=source)
-        if product is not None:
+        if product is None:
+            logger.warning("Skipped invalid product at %s", hide_home(Path(json_path)) + f", item {position}")
+        else:
             products.append(product)
 
+    logger.info("Validated %d of %d products from %s", len(products), len(items), hide_home(Path(json_path)))
     print(f"Validated {len(products)} of {len(items)} products from {json_path}")
     return products
 
@@ -303,6 +310,15 @@ def load_and_validate_products(json_path: str | Path) -> List[Product]:
 from dataclasses import dataclass
 
 IMAGE_MEDIA_TYPE = "image/jpeg"
+
+
+class ApiCallFailed(Exception):
+    """The standard error for a failed API call: retries used up, or an error that retrying cannot fix."""
+
+    def __init__(self, message: str, attempts: int, last_error: Exception):
+        super().__init__(message)
+        self.attempts = attempts
+        self.last_error = last_error  # the original openai error, also available as __cause__
 
 
 @dataclass
@@ -320,6 +336,7 @@ def generate_listing(product: Product, api_client, extra: str | None = None, mod
     encoded_image = encode_image_to_base64(product.image_path)  # fails before any API call if the image is missing
     prompt = create_product_listing_prompt(product.name, product.category, additional_info=extra)
 
+    logger.info("API call: product %s, model %s", product.id, model)
     response = api_client.responses.create(
         model=model,
         input=[{
@@ -330,6 +347,8 @@ def generate_listing(product: Product, api_client, extra: str | None = None, mod
             ],
         }],
     )
+    logger.info("API reply: product %s, %d tokens", product.id, response.usage.total_tokens)
+    logger.debug("API answer for product %s (first 200 characters): %s", product.id, response.output_text[:200])
     return ApiReply(text=response.output_text, total_tokens=response.usage.total_tokens)
 
 
@@ -423,6 +442,7 @@ def generate_checked(product: Product, api_client, max_attempts: int = MAX_ATTEM
 
         if not problems:
             break
+        logger.warning("Product %s: attempt %d of %d broke the rules: %s", product.id, attempt, max_attempts, "; ".join(problems))
         extra = build_retry_guidance(problems)
 
     return CheckedListing(
@@ -448,6 +468,8 @@ class BatchResult:
 
 def suggest_fix(error: Exception) -> str:
     """A short, specific hint for the errors we expect. Subclasses must be checked first."""
+    if isinstance(error, ApiCallFailed):
+        error = error.last_error  # explain the original error, not the wrapper around it
     if isinstance(error, FileNotFoundError):
         return "Check the image_path of this product and that the file exists"
     if isinstance(error, APITimeoutError):
@@ -467,11 +489,13 @@ def process_products(products: List[Product], api_client, max_attempts: int = MA
     """
     results, failures, total_tokens = [], [], 0
 
-    for product in products:
+    for number, product in enumerate(products, start=1):
+        logger.info("Processing product %s (%d of %d)", product.id, number, len(products))
         where = f"product {product.id} ({product.name})"
         try:
             checked = generate_checked(product, api_client, max_attempts=max_attempts)
-        except (OSError, APIError) as e:
+        except (OSError, APIError, ApiCallFailed) as e:
+            logger.error("Product %s failed: %s: %s", product.id, type(e).__name__, str(e).splitlines()[0])
             failures.append({
                 "kind": "exception",
                 "product_id": product.id,
@@ -488,6 +512,7 @@ def process_products(products: List[Product], api_client, max_attempts: int = MA
         if checked.passed:
             results.append(format_output(product, checked.listing))
         else:
+            logger.error("Product %s failed: rules not met after %d attempt(s)", product.id, checked.attempts)
             failures.append({
                 "kind": "rules_not_met",
                 "product_id": product.id,
@@ -529,6 +554,78 @@ def save_results(results: List[dict], output_path: str | Path) -> None:
             "save_results", type(e).__name__, str(output_path), str(e),
             "Check that the folder exists, the path is writable and the file is not open elsewhere", exc=e,
         )) from e
+    logger.info("Saved %d record(s) to %s", len(results), hide_home(Path(output_path)))
+
+
+# class OpenAIWrapper: retries, exponential backoff, timeout, standardized errors
+from types import SimpleNamespace
+
+# APITimeoutError is a kind of APIConnectionError. Other API errors (bad request, wrong key, unknown model)
+# fail the same way every time, so retrying them only wastes time.
+RETRYABLE_ERRORS = (APIConnectionError, RateLimitError, InternalServerError)
+
+
+class OpenAIWrapper:
+    """Wraps an OpenAI client: retries temporary errors with exponential backoff, and raises ApiCallFailed.
+
+    It has the same responses.create(...) call as the real client, so generate_listing works with either.
+    There is no api_key parameter on purpose: OpenAI() reads OPENAI_API_KEY from the environment.
+    """
+
+    def __init__(self, client=None, max_retries: int = 3, base_delay: float = 1.0, timeout: float = 60.0, sleep=time.sleep):
+        if max_retries < 0:
+            raise ValueError("max_retries must be 0 or more")
+        # max_retries=0: the library's own retries are switched off, so only this wrapper retries (and logs it)
+        self.client = client if client is not None else OpenAI(timeout=timeout, max_retries=0)
+        self.max_retries = max_retries
+        self.base_delay = base_delay
+        self._sleep = sleep  # a parameter, so tests do not really wait
+        self.responses = SimpleNamespace(create=self.create_response)
+
+    def create_response(self, **request):
+        """Call responses.create. Wait base_delay, 2x, 4x ... between tries; raise ApiCallFailed when it gives up."""
+        attempts = 0
+        while True:
+            attempts += 1
+            try:
+                return self.client.responses.create(**request)
+            except RETRYABLE_ERRORS as e:
+                if attempts > self.max_retries:
+                    raise ApiCallFailed(
+                        f"{type(e).__name__} after {attempts} attempt(s): {e}", attempts, e,
+                    ) from e
+                delay = self.base_delay * 2 ** (attempts - 1)
+                logger.warning("API call failed (%s), try %d of %d, waiting %.1f s", type(e).__name__, attempts, self.max_retries + 1, delay)
+                self._sleep(delay)
+            except APIError as e:
+                raise ApiCallFailed(f"{type(e).__name__}, not retried: {e}", attempts, e) from e
+
+
+# setup_logging(): one file handler (everything) and one console handler (warnings and errors)
+LOG_PATH = "product_generator.log"
+LOG_FORMAT = "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+
+
+def setup_logging(log_path: str | Path = LOG_PATH, console_level: int = logging.WARNING, file_level: int = logging.DEBUG) -> logging.Logger:
+    """Send the product_generator log to a file and to the console. Safe to call twice (no duplicate lines).
+
+    The log holds product IDs, file names, token counts and error types. It never holds the API key,
+    the prompt or the image data: those are never passed to the logger.
+    """
+    log = logging.getLogger("product_generator")
+    log.setLevel(logging.DEBUG)
+    for handler in list(log.handlers):  # remove the handlers of an earlier call
+        log.removeHandler(handler)
+        handler.close()
+    file_handler = logging.FileHandler(log_path, encoding="utf-8")
+    file_handler.setLevel(file_level)
+    console_handler = logging.StreamHandler()
+    console_handler.setLevel(console_level)
+    for handler in (file_handler, console_handler):
+        handler.setFormatter(logging.Formatter(LOG_FORMAT))
+        log.addHandler(handler)
+    log.propagate = False  # otherwise a root handler (Jupyter, pytest) would print every line twice
+    return log
 
 
 # main(): orchestration only
@@ -545,8 +642,9 @@ def main(
     """Load, validate, generate, save, and print a summary. All the real work is in the functions above.
 
     limit processes only the first N products (use it to keep test runs cheap).
-    api_client defaults to a real OpenAI client, which reads OPENAI_API_KEY from the environment.
+    api_client defaults to an OpenAIWrapper around a real OpenAI client (it reads OPENAI_API_KEY from the environment).
     """
+    logger.info("Run started: input %s, output %s, limit %s", hide_home(Path(input_path)), hide_home(Path(output_path)), limit)
     products = load_and_validate_products(input_path)
     if limit is not None:
         products = products[:limit]
@@ -559,7 +657,7 @@ def main(
         return BatchResult(results=[], failures=[], total_tokens=0)
 
     if api_client is None:
-        api_client = OpenAI()
+        api_client = OpenAIWrapper()  # retries temporary errors; the key comes from OPENAI_API_KEY
 
     batch = process_products(products, api_client)
 
@@ -575,4 +673,5 @@ def main(
 
 if __name__ == "__main__":
     limit = int(sys.argv[2]) if len(sys.argv) == 3 and sys.argv[1] == "--limit" else None
+    setup_logging()
     main(limit=limit)
