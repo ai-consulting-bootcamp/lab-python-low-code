@@ -1,0 +1,205 @@
+# Lab Proof: From hacky script to "we could ship this"
+
+Entry point for the reviewer. Supporting files sit next to this file. Path 1: refactor my own M1.05 code.
+
+- Notebook (work, with my observations): [lab-python-low-code.ipynb](lab-python-low-code.ipynb)
+- Baseline (untouched original M1.05): [baseline_m105_apicalling_chatgpt.ipynb](baseline_m105_apicalling_chatgpt.ipynb)
+- Input for the refactored run: [products_m105.json](products_m105.json) and [product_images/](product_images/) (the 20 products from M1.05)
+- Output of the run: [listings_refactored.json](listings_refactored.json), [failures_refactored.json](failures_refactored.json)
+- Other test data: [products.json](products.json), [invalid_products.json](invalid_products.json), [malformed.json](malformed.json) (not yet adapted to the M1.05 fields)
+- Refactored module and pytest file: not created yet (see section 2, step 7)
+- Instructions / rubric: [instructions.md](instructions.md), [rubric.md](rubric.md)
+
+## 1. Lab goal and artifact changed
+**Goal:** refactor my M1.05 product listing generator (image + product data in, JSON listing out) from a messy notebook into helper functions and modular functions, with error handling that shows WHAT failed, WHERE and WHY, and with tests that cost nothing to run.
+
+**Artifact changed:** the code of `baseline_m105_apicalling_chatgpt.ipynb` (before) became the functions in `lab-python-low-code.ipynb` (after).
+
+## 2. Plan and progress (20-minute blocks)
+| Step | What | Status |
+|---|---|---|
+| 0 | Setup: imports, constants, data files | Done |
+| 1 | Select code, keep the baseline | Done. I did not re-run the baseline (every run calls the API); its saved outputs are my baseline |
+| 2 | Analyze: refactoring checklist with 5+ issues | Done: 9 issues, 4 priorities (section 3) |
+| 3 | Helper functions, each tested alone | Done: 7 helpers, 8 offline tests (section 3b) |
+| 4 | Modularize into 7 functions | Done: all tested offline (section 3c) |
+| 5 | Error handling: WHAT, WHERE, WHY | Partly done. Done: invalid products, missing image, API/timeout errors, rules not met, save errors. Still to do: `load_json_file` for a missing file and malformed JSON, and context for broken model answers |
+| 6 | Scenario runs and comparison with the baseline | Partly done: first run of 3 products (section 4). Scenario table not complete (section 5) |
+| 7 | Export to `product_generator_refactored.py` and pytest tests | Not done |
+| 8 | Optional: OpenAIWrapper with retry | Not done |
+| 9 | Optional: logging | Not done |
+
+## 3. Refactoring checklist (issues found in the M1.05 code)
+Line numbers refer to the baseline notebook file.
+
+**Error handling**
+- Step 6 handler loses context: it saves the product ID, `str(e)` and the raw text, but no traceback, so the failing function and line are unknown (near line 832).
+- Exhausted retries fail silently: `generate_checked` prints the problems, then returns the last listing in the same shape as a passing one (lines 1351, 1424).
+- `parse_listing` does not check the structure: a missing key gives a bare `KeyError` in `check_listing` (lines 753, 1110).
+- Only quality failures are retried: no handling, backoff or separate message for API errors, timeouts and rate limits (line 1351).
+
+**Responsibilities, duplication and state**
+- `generate_checked` does six jobs: request, parse, validate, retry and return choice, update the global `bonus_tokens`, print diagnostics (line 1351).
+- The Step 6 loop is repeated 3 times, and `results`, `failures` and `total_tokens` live at notebook level (line 802).
+- `generate_checked` is defined 4 times and `generate_listing` twice, so the result depends on cell execution order.
+- Hardcoded values: the absolute `.env` path (twice), `gpt-4o`, `image/jpeg`, and the output file names.
+- The listing limits are written in the prompt, in `check_listing` and in the retry text, so they can drift apart.
+
+**Priority:** (1) keep product ID, failed operation and traceback; (2) split `generate_checked` and return an explicit outcome; (3) one set of constants; (4) merge duplicated setup, loops and definitions.
+
+## 3b. Step 3 evidence: helper functions and their tests
+Notebook section 3. All tests run offline, with no API calls and no cost.
+
+| Helper | What the test checks |
+|---|---|
+| `format_error` | message has `ERROR in fn(): Type`, the product ID, and the function name and line where the error was raised |
+| `validate_product_data` | an invalid product prints every bad field with the rule and the value received, then returns `None`; a valid product returns a `Product` |
+| `encode_image_to_base64` | Base64 decodes back to the original bytes; a missing file raises `FileNotFoundError` naming the path |
+| `parse_api_response` | plain JSON, a ```json fence and a plain ``` fence all parse; broken JSON raises `JSONDecodeError`; a missing key raises `ValidationError` |
+| `create_product_listing_prompt` | name and category are in the prompt; extra guidance appears only when given; all 7 limit constants appear |
+| `format_output` | result has exactly `id`, `name`, `title`, `description`, `features`, `keywords` |
+
+Output of the test cell:
+```
+tests passed
+all helper tests passed
+```
+
+Screenshot of the test cell run in the notebook:
+
+![Step 3 helper tests passing](proof_images/step3_helpers_test.png)
+
+Example of the improved validation error (from `validate_product_data`):
+```
+ERROR in validate_product_data(): ValidationError
+  Product ID: abc
+  Location: products.json, item 3
+  Raised in: validate_product_data(), line 46
+  Message: 3 invalid field(s) for '':
+    - id: Input should be a valid integer, unable to parse string as an integer [int_parsing], got 'abc'
+    - name: String should have at least 1 character [string_too_short], got ''
+    - image_path: Field required [missing]
+  Suggestion: Required: id (int), name, category, image_path (non-empty text). Fix the fields listed above in the source file.
+```
+
+Deliberate change compared with the baseline: the prompt no longer says "expert e-commerce copywriter" and now says to include only claims supported by the product details and the image. The listing limits come from one set of constants.
+
+## 3c. Step 4 evidence: modular functions
+| Function | One job | Tests (all offline, fake client) |
+|---|---|---|
+| `load_and_validate_products` | read the file, keep valid products, report invalid ones | 4 |
+| `generate_listing` | the only function that calls the API; client passed in | 3 |
+| `check_listing` | return the list of rule problems, using the shared constants | 5 |
+| `generate_checked` | generate, parse, check, retry; returns `CheckedListing` (listing, problems, tokens, attempts); no global, no prints | 6 |
+| `process_products` | run all products; record expected failures with product ID, function and line, and traceback; bugs are not caught | 5 |
+| `save_results` | convert to JSON first, then write; clear errors | 3 |
+| `main` | orchestrate and print a summary; `limit` keeps runs cheap | 4 |
+
+Test output lines printed by the notebook:
+```
+loader tests passed
+generate_listing tests passed
+check_listing tests passed
+generate_checked tests passed
+process_products and save_results tests passed
+main tests passed
+```
+
+Screenshot of the `main` tests (cell [38], last lines of the test code and `main tests passed`):
+
+![Step 4 main tests passing](proof_images/step4_main_test.png)
+
+Failure records produced by the test fixtures (fake client, no API):
+```
+ERROR in process_products(): FileNotFoundError
+  Product ID: 2
+  Location: product 2 (Product 2)
+  Raised in: encode_image_to_base64(), line 11
+  Message: Product image not found at missing/nope.jpg. Check the product's image_path.
+  Suggestion: Check the image_path of this product and that the file exists
+```
+```
+ERROR in process_products(): APITimeoutError
+  Product ID: 1
+  Location: product 1 (Product 1)
+  Raised in: _create(), line 14
+  Message: Request timed out.
+  Suggestion: The request timed out; try again, or raise the client timeout
+```
+(`_create` is the fake client; with the real library the last line of my own code is `generate_listing`.)
+```
+ERROR in process_products(): ListingRulesNotMet
+  Product ID: 1
+  Location: product 1 (Product 1)
+  Message: still broken after 2 attempt(s): description has 100 words (need 150-200)
+  Suggestion: Review the last listing kept in this record, or allow more attempts
+```
+
+## 4. Run with input and evidence
+- **Command (notebook cell):** `batch = main(limit=3)` with `MODEL = "gpt-4o-mini"`.
+- **Input:** [products_m105.json](products_m105.json), 20 products with images in `product_images/`; the first 3 were processed.
+- **Printed output:**
+```
+Validated 20 of 20 products from products_m105.json
+Done: 3 listings saved to listings_refactored.json, 0 failed (details in failures_refactored.json), 53469 tokens
+```
+- **Screenshot of the run** (cell [39]):
+
+![Step 4 run of main(limit=3)](proof_images/step4_batch_test.png)
+
+- **Token check** (one call per model, same product):
+```
+gpt-4o-mini 8855
+gpt-4o 624
+```
+`gpt-4o-mini` counts the image as many more tokens, but costs much less per token; the run cost about 1 cent. 53,469 divided by 8,855 is about 6 calls, so each product probably needed 2 attempts (my inference; attempts were not logged).
+- **Baseline for comparison:** 20 listings and 15,105 tokens in Step 6 (0 of 20 descriptions at 150 to 200 words); 18 of 20 passing every check and 32,068 tokens in Challenge 4. The baseline used `gpt-4o`, so token totals are not directly comparable.
+
+## 5. Error scenarios
+| Scenario | Input | Result | Evidence |
+|---|---|---|---|
+| Invalid product | product with bad `id` and empty `name` | all invalid fields listed with value and source | section 3b |
+| Missing image | product with a wrong `image_path` | recorded in failures with function and line; the batch continues; no API call is sent | section 3c, test `test_process_products_missing_image...` |
+| API timeout | fake client raises `APITimeoutError` | recorded with a specific hint; the next product still runs | section 3c |
+| Rules not met after retries | answers with 100-word descriptions | recorded as `ListingRulesNotMet`; last listing kept | section 3c |
+| Bug in my own code | fake client raises `ValueError` | not caught; stops the run | test `test_process_products_does_not_hide_bugs` |
+| Bad save path or value | no folder, or a set in the data | `OSError`/`TypeError` naming the function and path; nothing written for a bad value | test `test_save_results_...` |
+| Missing input file | `missing.json` | not done yet | |
+| Malformed JSON | `malformed.json` | not done yet | |
+| Broken model answer with product context | invalid JSON in an answer | retried as a problem; no product-specific message yet | `test_generate_checked_retries_when_the_answer_cannot_be_parsed` |
+
+## 6. Test result
+All tests are in the notebook and print their `passed` lines (sections 3b and 3c). They need no API key and cost nothing. Run with Restart, then Run All.
+
+Screenshots: Step 3 tests (section 3b), Step 4 `main` tests (section 3c) and the `main(limit=3)` run (section 4).
+
+## 7. Final output
+[listings_refactored.json](listings_refactored.json) holds 3 listings. All pass every rule:
+
+| ID | Product | Title | Description | Features | Keywords |
+|---|---|---|---|---|---|
+| 15970 | Turtle Check Men Navy Blue Shirt | 32 chars | 160 words | 7 | 10 |
+| 39386 | Peter England Men Party Blue Jeans | 34 chars | 161 words | 7 | 13 |
+| 59263 | Titan Women Silver Watch | 47 chars | 155 words | 7 | 10 |
+
+[failures_refactored.json](failures_refactored.json) is `[]`.
+
+## 8. One failure, limitation, or open question
+- **Limitation:** the first attempt probably still breaks the 150 to 200 word rule for every product, as in the baseline, so each product needs a retry and about twice the tokens. Asking for more words in the first prompt would save calls (open question: by how much).
+- **Limitation:** the descriptions still contain claims that cannot be known from a 60 x 80 pixel image and the product data, such as "high-quality fabric" and "available in diverse sizes".
+- **Known gap:** if the second attempt for a product raises an API error, the tokens of the first attempt are not counted.
+- **Failure I hit:** my tests first failed with `NameError` because I ran cells out of order, and the API error test could not use `httpx` because my `openai` version uses `httpx2`.
+
+## 9. One reusable rule for the next lab
+Pass the API client into the function instead of creating it inside, so the tests can use a fake client and run for free.
+
+## 10. Optional extras
+- [ ] OpenAIWrapper with retry and backoff
+- [ ] Logging
+- [ ] Refactor of another earlier lab (M1.06)
+
+## Checklist before PR
+- [ ] Finish step 5 (missing file, malformed JSON) and the scenario table
+- [ ] Export the code to `product_generator_refactored.py` and add pytest tests (step 7)
+- [ ] No API keys or secrets in any file or output
+- [ ] Notebook saved with outputs; all links above work

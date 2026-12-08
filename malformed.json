@@ -1,0 +1,11 @@
+{
+  "products": [
+    {
+      "id": "P201",
+      "name": "Broken JSON Product",
+      "category": "Electronics"
+      "price": 10.0,
+      "features": ["missing comma on the line above"]
+    }
+  ]
+}
