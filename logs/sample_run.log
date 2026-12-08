@@ -1,0 +1,33 @@
+2026-12-08 17:15:17,508 - product_generator - INFO - main:344 - Run started: input='invalid_products.json', output='/private/tmp/claude-501/s/132226320668/scratchpad/s7.json', log='logs/sample_run.log'
+2026-12-08 17:15:17,508 - product_generator - INFO - load_json_file:66 - Loading products from 'invalid_products.json'
+2026-12-08 17:15:17,508 - product_generator - ERROR - validate_product_data:97 - ERROR in validate_product_data(): ValidationError
+  Location: product ID 'P102'
+  Invalid fields:
+    - price: Value error, Price must be positive (got: -5.0)
+  Suggestion: Fix the fields above in the input JSON. This product is skipped.
+2026-12-08 17:15:17,508 - product_generator - ERROR - validate_product_data:97 - ERROR in validate_product_data(): ValidationError
+  Location: product ID 'P103'
+  Invalid fields:
+    - name: Field required (got: {'id': 'P103', 'category': 'Office', 'price': 12.5})
+  Suggestion: Fix the fields above in the input JSON. This product is skipped.
+2026-12-08 17:15:17,508 - product_generator - ERROR - validate_product_data:97 - ERROR in validate_product_data(): ValidationError
+  Location: product ID 'P104'
+  Invalid fields:
+    - price: Input should be a valid number, unable to parse string as a number (got: 'cheap')
+  Suggestion: Fix the fields above in the input JSON. This product is skipped.
+2026-12-08 17:15:17,508 - product_generator - INFO - load_and_validate_products:178 - Validated 1 of 4 products from 'invalid_products.json'.
+2026-12-08 17:15:17,508 - product_generator - DEBUG - create_api_client:195 - API client created (model: gpt-4o-mini, key loaded: yes)
+2026-12-08 17:15:17,535 - product_generator - INFO - process_products:259 - [1/1] Generating description for P101 (Valid Desk Lamp)...
+2026-12-08 17:15:17,535 - product_generator - DEBUG - generate_description:231 - Prompt for P101:
+Create a product description for:
+Name: Valid Desk Lamp
+Category: Home
+Price: $29.99
+Features: LED, Dimmable
+
+Generate a compelling product description.
+2026-12-08 17:15:17,535 - openai_wrapper - DEBUG - complete:61 - API request: model=gpt-4o-mini, attempt=1, prompt_chars=152
+2026-12-08 17:15:24,216 - openai_wrapper - DEBUG - complete:80 - API response OK in 6.68s (attempt 1)
+2026-12-08 17:15:24,216 - product_generator - DEBUG - generate_description:247 - Token usage for P101: prompt=44, completion=316
+2026-12-08 17:15:24,216 - product_generator - INFO - save_results:293 - Saved 1 result(s) to '/private/tmp/claude-501/s/132226320668/scratchpad/s7.json'.
+2026-12-08 17:15:24,216 - product_generator - INFO - main:359 - Done: 1 succeeded, 0 failed (model: gpt-4o-mini).
