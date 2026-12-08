@@ -1,0 +1,64 @@
+
+======================================================================
+CASE: 1. Missing image file
+======================================================================
+ERROR in encode_image(): FileNotFoundError
+  Location: file 'product_images/missing.jpg' not found (current directory: /Users/seema.homkar/Downloads/IronhackAssignments/Week2/Day2/lab-python-low-code)
+  Raised at: product_generator_refactored.py, line 168, in encode_image()
+  Message: [Errno 2] No such file or directory: 'product_images/missing.jpg'
+  Suggestion: Check that the file name and path are correct
+  -> caught FileNotFoundError; the message above shows WHERE it happened
+
+======================================================================
+CASE: 2. Missing image folder
+======================================================================
+ERROR in find_images(): FileNotFoundError
+  Location: folder 'no_such_folder' (current directory: /Users/seema.homkar/Downloads/IronhackAssignments/Week2/Day2/lab-python-low-code)
+  Message: folder 'no_such_folder' does not exist
+  Suggestion: Check the folder name and run the script from the project folder
+  -> caught FileNotFoundError; the message above shows WHERE it happened
+
+======================================================================
+CASE: 3. Invalid JSON from the model
+======================================================================
+ERROR in parse_listing_json(): JSONDecodeError
+  Location: model output, line 1, column 49, near 'ategory": "Clothing",}'
+  Raised at: product_generator_refactored.py, line 236, in parse_listing_json()
+  Message: Illegal trailing comma before end of object
+  Suggestion: The model did not return valid JSON. Tighten the prompt or lower the temperature
+  -> caught JSONDecodeError; the message above shows WHERE it happened
+
+======================================================================
+CASE: 4. Invalid listing data (Pydantic)
+======================================================================
+ERROR in validate_listing(): ValidationError
+  Location: item 'demo.jpg'
+  Invalid fields:
+    - product_name: String should have at least 1 character
+    - description: String should have at least 10 characters
+    - keywords: List should have at least 1 item after validation, not 0
+  Raised at: product_generator_refactored.py, line 259, in validate_listing()
+  Message: 3 invalid field(s)
+  Suggestion: Fix the prompt or the model so these fields are returned correctly
+  -> caught ValidationError; the message above shows WHERE it happened
+
+======================================================================
+CASE: 5. API error (wrong API key)
+======================================================================
+ERROR in call_vision_api(): AuthenticationError
+  Location: model 'gpt-4o', HTTP status 401
+  Raised at: product_generator_refactored.py, line 189, in call_vision_api()
+  Message: Error code: 401 - Incorrect API key provided: sk-this-*************-key. You can find your API key at https://platform.openai.com/account/api-keys.
+  Suggestion: Check OPENAI_API_KEY in .env (no quotes, no spaces) or create a new key
+  -> caught AuthenticationError; the message above shows WHERE it happened
+
+======================================================================
+CASE: 6. Network error (no connection, with retry)
+======================================================================
+  [retry 1/1] APIConnectionError; waiting 2s ...
+ERROR in call_vision_api(): APIConnectionError
+  Location: model 'gpt-4o', HTTP status none (network), attempt 2/2
+  Raised at: product_generator_refactored.py, line 189, in call_vision_api()
+  Message: Connection error.
+  Suggestion: Network: check your internet. Status 429: wait or check rate limits. Status 4xx: check the request. Status 5xx: try again later
+  -> caught APIConnectionError; the message above shows WHERE it happened

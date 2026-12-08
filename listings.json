@@ -1,0 +1,149 @@
+[
+  {
+    "image": "product_1.jpg",
+    "product_name": "Men's Checkered Shirt",
+    "description": "Elevate your style with this classic men's checkered shirt. Perfect for both casual outings and formal settings, this shirt offers comfort and sophistication.",
+    "category": "Clothing",
+    "keywords": [
+      "men's fashion",
+      "checkered shirt",
+      "casual wear",
+      "formal shirt",
+      "stylish shirt",
+      "comfortable clothing"
+    ]
+  },
+  {
+    "image": "product_10.jpg",
+    "product_name": "Sleek Black Analog Watch",
+    "description": "Experience timeless elegance with this sleek black analog watch. Perfect for any occasion, it combines modern style with classic charm. Water-resistant and durable, it's the ideal accessory for the sophisticated individual.",
+    "category": "Watches",
+    "keywords": [
+      "analog watch",
+      "black watch",
+      "sleek design",
+      "timeless elegance",
+      "water-resistant",
+      "durable accessory"
+    ]
+  },
+  {
+    "image": "product_2.jpg",
+    "product_name": "Men's Denim Jeans",
+    "description": "These men's denim jeans offer a classic fit with a modern twist. Made from high-quality denim, they provide both comfort and style for everyday wear. Perfect for pairing with your favorite t-shirt or dress shirt.",
+    "category": "Clothing",
+    "keywords": [
+      "denim",
+      "jeans",
+      "men's fashion",
+      "casual wear",
+      "comfort",
+      "classic fit"
+    ]
+  },
+  {
+    "image": "product_3.jpg",
+    "product_name": "Elegant Silver Women's Watch",
+    "description": "Discover timeless elegance with this beautiful silver women's watch. Its minimalist design and stainless steel strap make it perfect for any occasion. A must-have accessory for those who appreciate style and sophistication.",
+    "category": "Watches",
+    "keywords": [
+      "women's watch",
+      "silver watch",
+      "elegant watch",
+      "stainless steel",
+      "fashion accessory",
+      "minimalist design",
+      "timeless elegance"
+    ]
+  },
+  {
+    "image": "product_4.jpg",
+    "product_name": "Men's Athletic Joggers",
+    "description": "Stay comfortable and stylish with these men's athletic joggers, perfect for workouts or casual wear. Made from high-quality material, they offer great flexibility and durability, ensuring you look and feel your best.",
+    "category": "Clothing",
+    "keywords": [
+      "joggers",
+      "men's pants",
+      "athletic wear",
+      "casual pants",
+      "comfortable clothing",
+      "workout apparel"
+    ]
+  },
+  {
+    "image": "product_5.jpg",
+    "product_name": "Men's Polo Shirt",
+    "description": "Elevate your casual wardrobe with this classic men's polo shirt, designed for both comfort and style. Made from high-quality materials, it offers a perfect fit for any occasion. Experience the timeless appeal and versatility that effortlessly complements any look.",
+    "category": "Clothing",
+    "keywords": [
+      "men's fashion",
+      "polo shirt",
+      "casual wear",
+      "stylish",
+      "comfortable",
+      "short sleeve",
+      "classic design"
+    ]
+  },
+  {
+    "image": "product_6.jpg",
+    "product_name": "Vintage Adventure T-Shirt",
+    "description": "Embrace your adventurous spirit with our Vintage Adventure T-Shirt. Made from soft, breathable fabric, this stylish tee is perfect for every explorer. Featuring a classic design, it's ideal for casual outings or trail hikes.",
+    "category": "Clothing",
+    "keywords": [
+      "t-shirt",
+      "adventure",
+      "vintage",
+      "casual wear",
+      "breathable shirt",
+      "classic design",
+      "comfortable tee"
+    ]
+  },
+  {
+    "image": "product_7.jpg",
+    "product_name": "Men's Green Casual Shirt",
+    "description": "Elevate your style with this versatile men's green casual shirt. Perfect for both work and leisure, it combines comfort with a modern fit. Easy to pair with jeans or chinos for a timeless look.",
+    "category": "Men's Clothing",
+    "keywords": [
+      "men's shirt",
+      "green shirt",
+      "casual wear",
+      "comfortable shirt",
+      "modern fit",
+      "men's fashion",
+      "long sleeve"
+    ]
+  },
+  {
+    "image": "product_8.jpg",
+    "product_name": "Women's Casual Blouse",
+    "description": "Elevate your everyday look with this classic women's casual blouse. Designed for comfort and style, it's perfect for any occasion.",
+    "category": "Clothing",
+    "keywords": [
+      "blouse",
+      "women",
+      "casual",
+      "top",
+      "fashion",
+      "clothing",
+      "stylish",
+      "comfortable"
+    ]
+  },
+  {
+    "image": "product_9.jpg",
+    "product_name": "Athletic Crew Socks",
+    "description": "Stay comfortable and stylish with these high-performance athletic crew socks. Designed with a sleek stripe and iconic logo, they're perfect for both workouts and everyday wear.",
+    "category": "Clothing",
+    "keywords": [
+      "socks",
+      "athletic",
+      "crew",
+      "sports",
+      "comfortable",
+      "stylish",
+      "unisex"
+    ]
+  }
+]

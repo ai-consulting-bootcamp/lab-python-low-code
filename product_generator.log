@@ -1,0 +1,52 @@
+2026-12-08 11:36:49,028 - ERROR - ERROR in encode_image(): FileNotFoundError
+  Location: file 'product_images/missing.jpg' not found (current directory: /Users/seema.homkar/Downloads/IronhackAssignments/Week2/Day2/lab-python-low-code)
+  Raised at: product_generator_refactored.py, line 168, in encode_image()
+  Message: [Errno 2] No such file or directory: 'product_images/missing.jpg'
+  Suggestion: Check that the file name and path are correct
+2026-12-08 11:36:49,028 - ERROR - ERROR in find_images(): FileNotFoundError
+  Location: folder 'no_such_folder' (current directory: /Users/seema.homkar/Downloads/IronhackAssignments/Week2/Day2/lab-python-low-code)
+  Message: folder 'no_such_folder' does not exist
+  Suggestion: Check the folder name and run the script from the project folder
+2026-12-08 11:36:49,029 - ERROR - ERROR in parse_listing_json(): JSONDecodeError
+  Location: model output, line 1, column 49, near 'ategory": "Clothing",}'
+  Raised at: product_generator_refactored.py, line 236, in parse_listing_json()
+  Message: Illegal trailing comma before end of object
+  Suggestion: The model did not return valid JSON. Tighten the prompt or lower the temperature
+2026-12-08 11:36:49,030 - ERROR - ERROR in validate_listing(): ValidationError
+  Location: item 'demo.jpg'
+  Invalid fields:
+    - product_name: String should have at least 1 character
+    - description: String should have at least 10 characters
+    - keywords: List should have at least 1 item after validation, not 0
+  Raised at: product_generator_refactored.py, line 259, in validate_listing()
+  Message: 3 invalid field(s)
+  Suggestion: Fix the prompt or the model so these fields are returned correctly
+2026-12-08 11:36:49,726 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-08 11:36:49,729 - ERROR - ERROR in call_vision_api(): AuthenticationError
+  Location: model 'gpt-4o', HTTP status 401
+  Raised at: product_generator_refactored.py, line 189, in call_vision_api()
+  Message: Error code: 401 - Incorrect API key provided: sk-this-*************-key. You can find your API key at https://platform.openai.com/account/api-keys.
+  Suggestion: Check OPENAI_API_KEY in .env (no quotes, no spaces) or create a new key
+2026-12-08 11:36:49,731 - WARNING - retry 1 after APIConnectionError
+2026-12-08 11:36:51,732 - ERROR - ERROR in call_vision_api(): APIConnectionError
+  Location: model 'gpt-4o', HTTP status none (network), attempt 2/2
+  Raised at: product_generator_refactored.py, line 189, in call_vision_api()
+  Message: Connection error.
+  Suggestion: Network: check your internet. Status 429: wait or check rate limits. Status 4xx: check the request. Status 5xx: try again later
+2026-12-08 11:43:35,419 - INFO - Run started: folder=product_images limit=3 model=gpt-4o
+2026-12-08 11:43:37,768 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:43:39,934 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:43:42,066 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:43:42,573 - INFO - Run finished: 3 ok, 0 failed
+2026-12-08 11:44:00,312 - INFO - Run started: folder=product_images limit=None model=gpt-4o
+2026-12-08 11:44:01,897 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:03,675 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:05,564 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:07,932 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:09,717 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:11,673 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:13,528 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:15,832 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:17,562 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:19,388 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 11:44:19,898 - INFO - Run finished: 10 ok, 0 failed
