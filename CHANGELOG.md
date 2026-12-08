@@ -214,3 +214,70 @@ Mock testing allows external service failures to be simulated without making rea
 Same functionality. Better code.
 
 Make small changes, test each change and make failures visible.
+
+## 15. API Wrapper
+
+- Created `api_wrapper.py` with a reusable
+  `OpenAIWrapper` class.
+- Separated API communication from the product
+  processing logic.
+- Centralised API key management and model
+  configuration.
+- Removed redundant imports and response parsing
+  from `refactored.py`.
+- Updated existing mock tests to match the new
+  architecture.
+- Verified live API communication and JSON output.
+
+## 16. Retry Logic
+
+- Implemented a maximum of three API attempts.
+- Added exponential backoff with waiting times
+  of one and two seconds.
+- Disabled the OpenAI SDK's built-in retries
+  to avoid duplicate retry mechanisms.
+- Limited retries to selected potentially temporary
+  connection, rate limit and server errors.
+- Preserved error propagation after the final
+  failed attempt.
+
+## 17. Retry Testing and Debugging
+
+- Created `test_retry.py` using simulated API
+  responses.
+- Encountered a TypeError because a standard
+  Mock object does not support list indexing.
+- Fixed the issue by explicitly creating a
+  list of mock choices.
+- Used assertions to verify the response and
+  number of attempts.
+- Successfully tested recovery after two failures.
+- Successfully tested complete failure after
+  three attempts.
+
+## 18. Timeout Handling
+
+- Configured a 30-second API request timeout.
+- Corrected an indentation error in the constructor.
+- Verified that normal API communication still works.
+- Actual timeout behaviour was not explicitly tested.
+
+## 19. Final Regression Testing
+
+- Live API wrapper test: PASSED.
+- Retry recovery test: PASSED.
+- Complete failure test: PASSED.
+- API error test: PASSED.
+- Network error test: PASSED.
+
+## Additional Concepts Learned
+
+- API wrappers and separation of concerns
+- Exponential backoff
+- Retry limits and timeouts
+- Mock response structures
+- Assertions and regression testing
+
+**Key takeaway:** A reliable application should
+not only work when everything goes right, but
+also handle situations when something goes wrong.

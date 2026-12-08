@@ -4,12 +4,11 @@ This code works but has many issues that need to be fixed.
 """
 
 import json
-import os
-from openai import OpenAI, APIError, APIConnectionError
+from openai import APIError, APIConnectionError
 from pydantic import BaseModel, Field, field_validator, ValidationError
 from typing import List, Optional
-from dotenv import load_dotenv
-load_dotenv()
+from api_wrapper import OpenAIWrapper
+
 
 class Product(BaseModel):
     id: str
@@ -63,9 +62,6 @@ Features: {', '.join(product.features)}
 
 Generate a compelling product description."""
 
-def parse_api_response(response) -> str:
-    return response.choices[0].message.content
-
 
 def format_output(product: Product, description: str) -> dict:
     return {
@@ -91,12 +87,8 @@ def generate_description(product: Product, api_client) -> str:
     prompt = create_product_prompt(product)
 
     try:
-        response = api_client.chat.completions.create(
-            model="gpt-5-mini",
-            messages=[{"role": "user", "content": prompt}]
-        )
-
-        return parse_api_response(response)
+        return api_client.send_prompt(prompt)
+    
 
     except APIConnectionError as e:
         print(f"[generate_description] Network error for product {product.id}:")
@@ -134,7 +126,7 @@ def generate_product_descriptions(json_file):
     products = load_and_validate_products(json_file)
     
     # Generate descriptions
-    client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
+    client = OpenAIWrapper()
     results = process_products(products, client)
 
     

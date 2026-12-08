@@ -86,3 +86,42 @@ Do not fail silently.
 Error messages should explain what went wrong, where it happened, why it happened and what the user can do about it.
 
 Refactor incrementally and test after each change.
+
+
+## Optional Exercise: Reusable API Wrapper
+
+### Implementation
+
+- Created a reusable OpenAIWrapper class.
+- Separated API communication from business logic.
+- Implemented a maximum of three API attempts.
+- Added exponential backoff (1 and 2 seconds).
+- Configured a 30-second request timeout.
+- Disabled the SDK's built-in retries.
+
+### Additional Artifacts
+
+- [API Wrapper](api_wrapper.py)
+- [Live API Test](test_api_wrapper.py)
+- [Retry Tests](test_retry.py)
+
+### Final Test Results
+
+- Live API communication: PASSED
+- Retry recovery: PASSED
+- Complete failure handling: PASSED
+- API error handling: PASSED
+- Network error handling: PASSED
+- Product description generation: PASSED
+
+### Limitations
+
+- Actual timeout behaviour was not explicitly tested.
+- Retry failures were simulated using mock objects.
+- Generated descriptions may contain unsupported claims.
+
+### Reusable Rule
+
+Separate API communication from business logic.
+Retry temporary failures, but always define a limit
+and report persistent errors.

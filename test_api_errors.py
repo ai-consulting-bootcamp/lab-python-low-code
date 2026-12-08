@@ -14,7 +14,7 @@ client = Mock()
 request = httpx.Request("POST", "https://api.openai.com")
 
 # Test API error
-client.chat.completions.create.side_effect = APIError(
+client.send_prompt.side_effect = APIError(
     "Simulated API failure",
     request=request,
     body=None
@@ -26,7 +26,7 @@ except APIError:
     print("API error test: PASSED")
 
 # Test network error
-client.chat.completions.create.side_effect = APIConnectionError(
+client.send_prompt.side_effect = APIConnectionError(
     request=request
 )
 
