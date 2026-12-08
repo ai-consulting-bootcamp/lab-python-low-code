@@ -1,0 +1,12 @@
+[
+  {
+    "product_id": "P001",
+    "name": "Wireless Bluetooth Headphones",
+    "description": "[fake] Description for Wireless Bluetooth Headphones"
+  },
+  {
+    "product_id": "P003",
+    "name": "Laptop Stand",
+    "description": "[fake] Description for Laptop Stand"
+  }
+]
