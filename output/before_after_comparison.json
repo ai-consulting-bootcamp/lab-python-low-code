@@ -1,0 +1,23 @@
+{
+    "original": {
+        "title_characters": 41,
+        "description_words": 103,
+        "number_of_features": 6,
+        "number_of_keywords": 10,
+        "validation_passed": false,
+        "validation_errors": [
+            {
+                "field": "description",
+                "message": "Value error, Description must contain 150-200 words. Received 103 words."
+            }
+        ]
+    },
+    "refactored": {
+        "title_characters": 41,
+        "description_words": 156,
+        "number_of_features": 7,
+        "number_of_keywords": 15,
+        "validation_passed": true,
+        "validation_errors": []
+    }
+}
