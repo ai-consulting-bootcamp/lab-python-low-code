@@ -1,0 +1,17 @@
+{
+  "products": [
+    {
+      "id": "P001",
+      "name": "Wireless Bluetooth Headphones",
+      "category": "Electronics",
+      "price": -99.99,
+      "features": ["Bluetooth 5.0", "Noise Cancelling"]
+    },
+    {
+      "id": "P002",
+      "category": "Wearables",
+      "price": 249.99,
+      "features": ["Heart Rate Monitor", "GPS"]
+    }
+  ]
+}

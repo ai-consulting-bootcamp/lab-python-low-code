@@ -1,0 +1,10 @@
+{
+  "products": [
+    {
+      "id": "P001"
+      "name": "Wireless Bluetooth Headphones",
+      "category": "Electronics",
+      "price": 99.99
+    }
+  ]
+}
