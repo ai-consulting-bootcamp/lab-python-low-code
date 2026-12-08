@@ -1,0 +1,10 @@
+{
+  "products": [
+    {
+      "id": "P201",
+      "name": "Broken JSON Speaker",
+      "category": "Electronics",
+      "price": 59.99,
+    }
+  ]
+}
