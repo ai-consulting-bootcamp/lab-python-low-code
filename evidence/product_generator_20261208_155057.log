@@ -1,0 +1,4 @@
+2026-12-08 15:50:57,752 - product_generator - INFO - Product generator logging initialized.
+2026-12-08 16:15:10,179 - product_generator - INFO - TEST: Normal application operation.
+2026-12-08 16:15:10,182 - product_generator - WARNING - TEST: Simulated recoverable issue.
+2026-12-08 16:15:10,183 - product_generator - ERROR - TEST: Simulated operation failure.

@@ -1,0 +1,42 @@
+============================================================
+TEST 1: Valid JSON and product validation
+============================================================
+Validation completed: 3 valid, 0 rejected.
+PASS: All three valid products accepted.
+
+============================================================
+TEST 2: Missing file
+============================================================
+ERROR in load_json_file(): FileNotFoundError
+  Location: File 'missing_products.json'
+  Current directory: .
+  Message: [Errno 2] No such file or directory: 'missing_products.json'
+  Suggestion: Check that the file path is correct.
+PASS: Missing file correctly reported.
+
+============================================================
+TEST 3: Malformed JSON
+============================================================
+ERROR in load_json_file(): JSONDecodeError
+  Location: File 'malformed.json', line 6, column 13
+  Message: Expecting ',' delimiter
+  Suggestion: Check JSON syntax at line 6.
+PASS: Malformed JSON correctly reported.
+
+============================================================
+TEST 4: Invalid product data
+============================================================
+ERROR in validate_product_data(): ValidationError
+  Product ID: P004
+  Invalid fields:
+    - price: Input should be greater than 0
+  Suggestion: Fix the invalid fields listed above.
+ERROR in validate_product_data(): ValidationError
+  Product ID: P005
+  Invalid fields:
+    - name: Field required
+  Suggestion: Fix the invalid fields listed above.
+Validation completed: 0 valid, 2 rejected.
+PASS: Both invalid products correctly rejected.
+
+SUMMARY: All four tests passed.

@@ -1,0 +1,21 @@
+{
+  "products": [
+    {
+      "id": "P004",
+      "name": "Wireless Keyboard",
+      "category": "Electronics",
+      "price": -29.99,
+      "features": [
+        "Wireless"
+      ]
+    },
+    {
+      "id": "P005",
+      "category": "Accessories",
+      "price": 19.99,
+      "features": [
+        "Adjustable"
+      ]
+    }
+  ]
+}

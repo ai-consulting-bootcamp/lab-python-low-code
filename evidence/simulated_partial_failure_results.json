@@ -1,0 +1,19 @@
+[
+  {
+    "product_id": "P001",
+    "name": "Wireless Bluetooth Headphones",
+    "description": "Simulated description for Bluetooth headphones."
+  },
+  {
+    "product_id": "P002",
+    "name": "Smart Watch",
+    "description": null,
+    "status": "failed",
+    "error_type": "APIError"
+  },
+  {
+    "product_id": "P003",
+    "name": "Laptop Stand",
+    "description": "Simulated description for the laptop stand."
+  }
+]
