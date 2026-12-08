@@ -1,0 +1,24 @@
+{
+  "products": [
+    {
+      "id": "P101",
+      "name": "Broken Price Lamp",
+      "category": "Home",
+      "price": -15.00,
+      "features": ["LED", "Dimmable"]
+    },
+    {
+      "id": "P102",
+      "category": "Kitchen",
+      "price": 29.99,
+      "features": ["Stainless Steel"]
+    },
+    {
+      "id": "P103",
+      "name": "Valid Desk Mat",
+      "category": "Accessories",
+      "price": 19.99,
+      "features": ["Non-slip", "Water Resistant"]
+    }
+  ]
+}

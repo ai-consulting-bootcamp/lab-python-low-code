@@ -1,0 +1,17 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.9.6, pytest-8.4.2, pluggy-1.6.0 -- /Library/Developer/CommandLineTools/usr/bin/python3
+cachedir: .pytest_cache
+rootdir: /Users/adb/Documents/Ironhack/Week_2/Day_2/lab-python-low-code
+plugins: anyio-4.12.1
+collecting ... collected 8 items
+
+test_product_generator.py::test_valid_product_passes PASSED              [ 12%]
+test_product_generator.py::test_negative_price_is_rejected PASSED        [ 25%]
+test_product_generator.py::test_missing_name_is_rejected PASSED          [ 37%]
+test_product_generator.py::test_missing_file_raises PASSED               [ 50%]
+test_product_generator.py::test_malformed_json_raises PASSED             [ 62%]
+test_product_generator.py::test_prompt_contains_product_details PASSED   [ 75%]
+test_product_generator.py::test_format_output_shape PASSED               [ 87%]
+test_product_generator.py::test_wrapper_retries_then_gives_up PASSED     [100%]
+
+============================== 8 passed in 15.79s ==============================

@@ -1,0 +1,31 @@
+2026-12-08 22:30:12,814 - product_generator - INFO - Run started: products.json -> results.json
+2026-12-08 22:30:12,874 - product_generator - INFO - Validated 3 products
+2026-12-08 22:30:12,874 - product_generator - INFO - Generating description for P001 Wireless Bluetooth Headphones
+2026-12-08 22:30:14,926 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 22:30:14,937 - openai_wrapper - INFO - API call OK on attempt 1
+2026-12-08 22:30:14,937 - product_generator - INFO - OK       P001 Wireless Bluetooth Headphones
+2026-12-08 22:30:14,937 - product_generator - INFO - Generating description for P002 Smart Watch
+2026-12-08 22:30:17,161 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 22:30:17,168 - openai_wrapper - INFO - API call OK on attempt 1
+2026-12-08 22:30:17,168 - product_generator - INFO - OK       P002 Smart Watch
+2026-12-08 22:30:17,169 - product_generator - INFO - Generating description for P003 Laptop Stand
+2026-12-08 22:30:18,806 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 22:30:18,813 - openai_wrapper - INFO - API call OK on attempt 1
+2026-12-08 22:30:18,813 - product_generator - INFO - OK       P003 Laptop Stand
+2026-12-08 22:30:18,814 - product_generator - INFO - Run finished: 3 descriptions
+2026-12-08 22:30:18,815 - product_generator - INFO - Run started: missing.json -> results_missing.json
+2026-12-08 22:30:18,818 - product_generator - ERROR - Run stopped in load step: FileNotFoundError
+2026-12-08 22:30:18,819 - product_generator - INFO - Run started: malformed.json -> results_malformed.json
+2026-12-08 22:30:18,821 - product_generator - ERROR - Run stopped in load step: JSONDecodeError
+2026-12-08 22:30:18,821 - product_generator - INFO - Run started: invalid_products.json -> results_invalid.json
+2026-12-08 22:30:18,824 - product_generator - INFO - Validated 1 products
+2026-12-08 22:30:18,824 - product_generator - INFO - Generating description for P103 Valid Desk Mat
+2026-12-08 22:30:21,105 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 200 OK"
+2026-12-08 22:30:21,111 - openai_wrapper - INFO - API call OK on attempt 1
+2026-12-08 22:30:21,112 - product_generator - INFO - OK       P103 Valid Desk Mat
+2026-12-08 22:30:21,112 - product_generator - INFO - Run finished: 1 descriptions
+2026-12-08 22:30:21,457 - httpx2 - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 401 Unauthorized"
+2026-12-08 22:30:21,459 - openai_wrapper - ERROR - AuthenticationError (status 401): not retrying
+2026-12-08 22:30:21,461 - openai_wrapper - WARNING - APIConnectionError on attempt 1/3, retrying in 1s
+2026-12-08 22:30:22,468 - openai_wrapper - WARNING - APIConnectionError on attempt 2/3, retrying in 2s
+2026-12-08 22:30:24,473 - openai_wrapper - ERROR - APIConnectionError: gave up after 3 attempts

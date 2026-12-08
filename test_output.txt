@@ -1,0 +1,61 @@
+
+============================================================
+TEST: 1. Valid file (products.json)
+============================================================
+Loaded 3 valid of 3 products from 'products.json'
+Saved 3 results to 'results.json'
+RESULT: ran successfully
+
+============================================================
+TEST: 2. Missing file
+============================================================
+ERROR in load_json_file(): FileNotFoundError
+  Location: file 'missing.json' not found
+  Current directory: /Users/adb/Documents/Ironhack/Week_2/Day_2/lab-python-low-code
+  Suggestion: check the file name and run the script from the lab folder
+RESULT: stopped loudly with FileNotFoundError (as expected)
+
+============================================================
+TEST: 3. Malformed JSON
+============================================================
+ERROR in load_json_file(): JSONDecodeError
+  Location: file 'malformed.json', line 6, column 7
+  Message: Expecting ',' delimiter
+  Suggestion: check the JSON syntax at line 6 (missing comma or quote?)
+RESULT: stopped loudly with JSONDecodeError (as expected)
+
+============================================================
+TEST: 4. Invalid product data
+============================================================
+ERROR in validate_product_data(): ValidationError
+  Product ID: P101
+  Invalid fields:
+    - price: Input should be greater than 0
+  Suggestion: fix the fields above in the JSON file
+ERROR in validate_product_data(): ValidationError
+  Product ID: P102
+  Invalid fields:
+    - name: Field required
+  Suggestion: fix the fields above in the JSON file
+Loaded 1 valid of 3 products from 'invalid_products.json'
+Saved 1 results to 'results_invalid.json'
+RESULT: ran successfully
+
+============================================================
+TEST: 5. API error (wrong key)
+============================================================
+ERROR in generate_description(): AuthenticationError
+  Product: Wireless Bluetooth Headphones (ID: P001)
+  Status code: 401
+  Message: Error code: 401 - Incorrect API key provided: wrong-ke*********ting. You can find your API key at https://platform.openai.com/account/api-keys.
+  Suggestion: check API key, model name, rate limits, or try again later
+RESULT: stopped loudly with AuthenticationError (as expected)
+
+============================================================
+TEST: 6. Network error, retries 3 times (no server)
+============================================================
+ERROR in generate_description(): APIConnectionError (network)
+  Product: Wireless Bluetooth Headphones (ID: P001)
+  Message: Connection error.
+  Suggestion: check your internet connection, then try again
+RESULT: stopped loudly with APIConnectionError (as expected)
