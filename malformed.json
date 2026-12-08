@@ -1,0 +1,10 @@
+{
+  "products": [
+    {
+      "id": "P201",
+      "name": "Phone Case",
+      "category": "Accessories",
+      "price": 19.99,
+    }
+  ]
+}

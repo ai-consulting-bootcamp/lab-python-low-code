@@ -1,0 +1,19 @@
+2026-12-08 18:53:58,628 - product_generator - INFO - === Run started: products.json → results.json ===
+2026-12-08 18:53:58,628 - product_generator - INFO - Loading products from 'products.json'
+2026-12-08 18:53:58,628 - product_generator - INFO - Validated 3 of 3 products from 'products.json'
+2026-12-08 18:53:58,655 - product_generator - INFO - Generating description for P001 – Wireless Bluetooth Headphones
+2026-12-08 18:54:03,057 - product_generator - DEBUG - API response for P001: 1383 characters
+2026-12-08 18:54:03,057 - product_generator - INFO - Generating description for P002 – Smart Watch
+2026-12-08 18:54:08,464 - product_generator - DEBUG - API response for P002: 2019 characters
+2026-12-08 18:54:08,465 - product_generator - INFO - Generating description for P003 – Laptop Stand
+2026-12-08 18:54:13,140 - product_generator - DEBUG - API response for P003: 1473 characters
+2026-12-08 18:54:13,140 - product_generator - INFO - Descriptions: 3 succeeded, 0 failed 
+2026-12-08 18:54:13,144 - product_generator - INFO - Saved 3 results to 'results.json'
+2026-12-08 18:54:13,144 - product_generator - INFO - === Run finished ===
+2026-12-08 18:54:16,763 - product_generator - INFO - === Run started: missing.json → results.json ===
+2026-12-08 18:54:16,763 - product_generator - INFO - Loading products from 'missing.json'
+2026-12-08 18:54:16,763 - product_generator - ERROR - ERROR in load_json_file(): FileNotFoundError
+  Location: File 'missing.json' (current directory: /Users/marianamalpartida/lab-python-low-code)
+  Message: [Errno 2] No such file or directory: 'missing.json'
+  Suggestion: Check that the file name and path are correct
+2026-12-08 18:54:16,763 - product_generator - ERROR - === Run failed – see the error above ===
