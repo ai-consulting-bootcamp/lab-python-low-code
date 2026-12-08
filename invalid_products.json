@@ -1,0 +1,22 @@
+{
+  "products": [
+    {
+      "id": "P004",
+      "name": "Keyboard",
+      "category": "Electronics",
+      "price": -29.99
+    },
+    {
+      "id": "P005",
+      "category": "Electronics",
+      "price": 49.99
+    },
+    {
+      "id": "P006",
+      "name": "USB Cable",
+      "category": "Accessories",
+      "price": 9.99,
+      "features": ["USB-C", "2 metres"]
+    }
+  ]
+}
