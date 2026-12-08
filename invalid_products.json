@@ -1,0 +1,7 @@
+{
+  "products": [
+    {"id": "P001", "name": "Good Product", "category": "Test", "price": 10.0, "features": ["a"]},
+    {"id": "P002", "name": "Bad Price", "category": "Test", "price": -5, "features": []},
+    {"id": "P003", "category": "Test", "price": 20.0, "features": []}
+  ]
+}
