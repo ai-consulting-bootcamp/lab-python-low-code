@@ -7,7 +7,7 @@ Entry point for the reviewer. Supporting files sit next to this file. Path 1: re
 - Input for the refactored run: [products_m105.json](products_m105.json) and [product_images/](product_images/) (the 20 products from M1.05)
 - Output of the run: [listings_refactored.json](listings_refactored.json), [failures_refactored.json](failures_refactored.json)
 - Other test data: [products.json](products.json), [invalid_products.json](invalid_products.json), [malformed.json](malformed.json) (not yet adapted to the M1.05 fields)
-- Refactored module and pytest file: not created yet (see section 2, step 7)
+- Refactored module and pytest file: [product_generator_refactored.py](product_generator_refactored.py), [test_product_generator.py](test_product_generator.py) (46 offline tests, run with `python -m pytest test_product_generator.py -v`)
 - Instructions / rubric: [instructions.md](instructions.md), [rubric.md](rubric.md)
 
 ## 1. Lab goal and artifact changed
@@ -25,7 +25,7 @@ Entry point for the reviewer. Supporting files sit next to this file. Path 1: re
 | 4 | Modularize into 7 functions | Done: all tested offline (section 3c) |
 | 5 | Error handling: WHAT, WHERE, WHY | Done: missing input file, malformed JSON, invalid products, missing image, API/timeout errors, broken model answers, rules not met, save errors (sections 3d and 5). Not covered: `PermissionError` and non-UTF-8 files in `load_json_file` |
 | 6 | Scenario runs and comparison with the baseline | Done: first run of 3 products (section 4), offline scenario table (section 5), and a before/after comparison on the same 3 products (section 4b) |
-| 7 | Export to `product_generator_refactored.py` and pytest tests | Not done. The tests exist in the notebook; a separate module and `test_product_generator.py` would be the next step |
+| 7 | Export to `product_generator_refactored.py` and pytest tests | Done: the notebook functions are exported to [product_generator_refactored.py](product_generator_refactored.py) (run with `python product_generator_refactored.py --limit 3`) and the notebook tests to [test_product_generator.py](test_product_generator.py): 46 passed in pytest, offline, with a fake client (screenshot: [proof_images/step7_pytest.png](proof_images/step7_pytest.png)) |
 | 8 | Optional: OpenAIWrapper with retry | Not done |
 | 9 | Optional: logging | Not done |
 
@@ -265,6 +265,6 @@ Pass the API client into the function instead of creating it inside, so the test
 - [ ] Refactor of another earlier lab (M1.06)
 
 ## Checklist before PR
-- [ ] Export the code to `product_generator_refactored.py` and add pytest tests (step 7)
+- [x] Export the code to `product_generator_refactored.py` and add pytest tests (step 7)
 - [ ] No API keys or secrets in any file or output
 - [ ] Notebook saved with outputs; all links above work
