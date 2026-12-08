@@ -12,6 +12,22 @@ Supporting files in this folder:
 - [product_generator.log](product_generator.log): timestamped log of the full test run
 - [results.json](results.json) and [results_invalid.json](results_invalid.json): final outputs
 
+## Deliverables checklist
+- [x] Refactored code: `product_generator_refactored.py` (+ `openai_wrapper.py`)
+- [x] Before/after: `starter_code.py` (before) vs `product_generator_refactored.py` (after), analysis in `refactoring_checklist.md`
+- [x] Sample JSON files: `products.json`, `invalid_products.json`, `malformed.json` (see below)
+- [x] Run trace: `test_output.txt`, `product_generator.log`, `pytest_output.txt`
+- [x] Output records: `results.json`, `results_invalid.json`
+- [x] This proof file
+
+## Sample JSON files (test data)
+| File | Purpose | Content |
+|---|---|---|
+| [products.json](products.json) | Valid input, exactly the structure from the instructions | P001 Wireless Bluetooth Headphones 99.99, P002 Smart Watch 249.99, P003 Laptop Stand 49.99 |
+| [invalid_products.json](invalid_products.json) | Validation errors | P101 negative price (-15), P102 missing `name`, P103 valid Desk Mat 19.99 |
+| [malformed.json](malformed.json) | Invalid JSON syntax | missing comma on line 6 |
+| `missing.json` (does not exist on purpose) | Missing-file test | used in scenario 2 |
+
 ## 1. Goal and artifact
 **Goal:** turn a one-function script that hides errors (`except: pass`), hardcodes the API key and crashes or fails silently, into code a teammate could maintain and ship.
 
@@ -55,3 +71,8 @@ Automated tests: `pytest -v` gives **8 passed** (see `pytest_output.txt`).
 
 ## 5. Reusable rule for my next lab
 **Never write `except: pass`.** Every `except` must say WHAT failed, WHERE (function, file, line, record ID) and WHAT TO DO, then either skip that one item on purpose or re-raise. Retry only temporary errors (rate limit, timeout, network) with backoff, never permanent ones like a wrong key. Keep the API key in a git-ignored `.env`.
+
+**First failure I would monitor daily:** `AuthenticationError` / `APIConnectionError` in `product_generator.log` (ERROR lines from `openai_wrapper`), because if the API key expires or the network fails, no descriptions are produced at all.
+
+**Main challenge:** making errors visible without stopping the whole run: bad products are skipped and reported, while a broken input file stops loudly.
+**What I learned:** good error messages answer WHAT, WHERE and WHY, and a small wrapper class is the right place for retry logic.
