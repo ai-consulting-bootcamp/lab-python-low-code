@@ -1,0 +1,78 @@
+TEST: Recovery after two temporary API failures
+ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 1/3
+  Status code: N/A
+  Message: Connection error.
+  Suggestion: Check connectivity or API availability.
+Retrying in 1 seconds...
+ERROR in OpenAIWrapper.generate_description(): APITimeoutError
+  Location: Attempt 2/3
+  Status code: N/A
+  Message: Request timed out.
+  Suggestion: Check connectivity or API availability.
+Retrying in 2 seconds...
+
+PASS: API call recovered successfully.
+PASS: Three attempts verified.
+PASS: Exponential backoff verified.
+Scheduled waiting times: [1, 2]
+Final response: Simulated successful product description.
+
+============================================================
+TEST 1: Retry exhaustion
+============================================================
+ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 1/3
+  Status code: N/A
+  Message: Connection error.
+  Suggestion: Check connectivity or API availability.
+Retrying in 1 seconds...
+ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 2/3
+  Status code: N/A
+  Message: Connection error.
+  Suggestion: Check connectivity or API availability.
+Retrying in 2 seconds...
+ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 3/3
+  Status code: N/A
+  Message: Connection error.
+  Suggestion: Check connectivity or API availability.
+Maximum attempts reached.
+PASS: Maximum attempt limit respected.
+PASS: Final exception propagated.
+PASS: No waiting after the final attempt.
+
+============================================================
+TEST 2: Permanent authentication error
+============================================================
+ERROR in OpenAIWrapper.generate_description(): AuthenticationError
+  Location: OpenAI API invocation
+  Status code: 401
+  Message: Simulated invalid API credentials
+  Suggestion: Check credentials and request parameters.
+  Retry skipped.
+PASS: Authentication error propagated.
+PASS: Permanent error not retried.
+PASS: No unnecessary waiting.
+
+SUMMARY: Both wrapper tests passed.
+
+============================================================
+TEST: Integrated API wrapper workflow
+============================================================
+Validation completed: 3 valid, 0 rejected.
+Processing: Wireless Bluetooth Headphones (ID: P001)
+Processing: Smart Watch (ID: P002)
+Processing: Laptop Stand (ID: P003)
+
+Processing summary:
+  Total products: 3
+  Successful: 3
+  Failed: 0
+Results saved to: /var/folders/_f/2z9qk5hx3t37r1m00wrkbgh00000gp/T/tmp30jq4rtt/results.json
+
+PASS: Wrapper successfully integrated.
+PASS: All three products processed.
+PASS: Correct number of API invocations.
+PASS: Saved output verified.

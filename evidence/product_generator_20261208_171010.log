@@ -1,0 +1,39 @@
+2026-12-08 17:10:10,191 - product_generator - INFO - Product generator logging initialized.
+2026-12-08 17:10:10,243 - product_generator - INFO - OpenAIWrapper initialized: Maximum attempts=3, Timeout=30s
+2026-12-08 17:10:10,243 - product_generator - INFO - Starting product generation workflow. Input: ./products.json; Output: ./evidence/final_results.json
+2026-12-08 17:10:10,243 - product_generator - INFO - Loading products from ./products.json
+2026-12-08 17:10:10,243 - product_generator - INFO - Loading JSON file: ./products.json
+2026-12-08 17:10:10,244 - product_generator - INFO - JSON file loaded successfully: ./products.json
+2026-12-08 17:10:10,244 - product_generator - INFO - Validating product: P001
+2026-12-08 17:10:10,244 - product_generator - INFO - Product P001 validated successfully.
+2026-12-08 17:10:10,244 - product_generator - INFO - Validating product: P002
+2026-12-08 17:10:10,244 - product_generator - INFO - Product P002 validated successfully.
+2026-12-08 17:10:10,244 - product_generator - INFO - Validating product: P003
+2026-12-08 17:10:10,244 - product_generator - INFO - Product P003 validated successfully.
+2026-12-08 17:10:10,244 - product_generator - INFO - Validated 3 products; rejected 0.
+2026-12-08 17:10:10,244 - product_generator - INFO - Starting processing of 3 products.
+2026-12-08 17:10:10,244 - product_generator - INFO - Generating description for Wireless Bluetooth Headphones (ID: P001)
+2026-12-08 17:10:10,244 - product_generator - INFO - API attempt 1/3, model=gpt-4o-mini
+2026-12-08 17:10:15,155 - product_generator - INFO - API response parsed successfully.
+2026-12-08 17:10:15,155 - product_generator - INFO - Description generated successfully for P001
+2026-12-08 17:10:15,155 - product_generator - INFO - Product P001 processed successfully.
+2026-12-08 17:10:15,155 - product_generator - INFO - Generating description for Smart Watch (ID: P002)
+2026-12-08 17:10:15,156 - product_generator - INFO - API attempt 1/3, model=gpt-4o-mini
+2026-12-08 17:10:24,096 - product_generator - INFO - API response parsed successfully.
+2026-12-08 17:10:24,097 - product_generator - INFO - Description generated successfully for P002
+2026-12-08 17:10:24,097 - product_generator - INFO - Product P002 processed successfully.
+2026-12-08 17:10:24,097 - product_generator - INFO - Generating description for Laptop Stand (ID: P003)
+2026-12-08 17:10:24,097 - product_generator - INFO - API attempt 1/3, model=gpt-4o-mini
+2026-12-08 17:10:34,628 - product_generator - INFO - API response parsed successfully.
+2026-12-08 17:10:34,629 - product_generator - INFO - Description generated successfully for P003
+2026-12-08 17:10:34,629 - product_generator - INFO - Product P003 processed successfully.
+2026-12-08 17:10:34,629 - product_generator - INFO - Processing summary: Total=3, Successful=3, Failed=0
+2026-12-08 17:10:34,629 - product_generator - INFO - Saving results to ./evidence/final_results.json
+2026-12-08 17:10:34,630 - product_generator - INFO - Saved 3 records to ./evidence/final_results.json
+2026-12-08 17:10:34,630 - product_generator - INFO - Workflow completed. Total output records: 3
+2026-12-08 17:10:34,630 - product_generator - INFO - Loading JSON file: ./evidence/final_results.json
+2026-12-08 17:10:34,631 - product_generator - INFO - JSON file loaded successfully: ./evidence/final_results.json
+2026-12-08 17:10:34,631 - product_generator - INFO - Final execution summary: Total=3, Successful=3, Failed=0, Output verified=True, Duration=24.39s
+2026-12-08 17:10:34,631 - product_generator - INFO - Output file: ./evidence/final_results.json
+2026-12-08 17:10:34,631 - product_generator - INFO - Log file: ./evidence/product_generator_20261208_171010.log
+2026-12-08 17:10:34,631 - product_generator - INFO - OVERALL STATUS: PASS

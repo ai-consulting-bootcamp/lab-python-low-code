@@ -1,0 +1,108 @@
+test_01_load_valid_json (test_product_generator.TestProductGenerator.test_01_load_valid_json) ... ok
+test_02_missing_json_file (test_product_generator.TestProductGenerator.test_02_missing_json_file) ... ERROR in load_json_file(): FileNotFoundError
+  Location: ./missing_products.json; Current directory: .
+  Message: [Errno 2] No such file or directory: './missing_products.json'
+  Suggestion: Check that the file path is correct.
+ok
+test_03_malformed_json (test_product_generator.TestProductGenerator.test_03_malformed_json) ... ERROR in load_json_file(): JSONDecodeError
+  Location: ./malformed.json, line 6, column 13
+  Message: Expecting ',' delimiter
+  Suggestion: Correct the JSON syntax.
+ok
+test_04_valid_product (test_product_generator.TestProductGenerator.test_04_valid_product) ... ok
+test_05_negative_price (test_product_generator.TestProductGenerator.test_05_negative_price) ... ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P001
+  Message: price: Input should be greater than 0
+  Suggestion: Fix the invalid fields listed above.
+ok
+test_06_missing_mandatory_field (test_product_generator.TestProductGenerator.test_06_missing_mandatory_field) ... ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P001
+  Message: name: Field required
+  Suggestion: Fix the invalid fields listed above.
+ok
+test_07_prompt_creation (test_product_generator.TestProductGenerator.test_07_prompt_creation) ... ok
+test_08_valid_api_response (test_product_generator.TestProductGenerator.test_08_valid_api_response) ... ok
+test_09_empty_api_response (test_product_generator.TestProductGenerator.test_09_empty_api_response) ... ERROR in parse_api_response(): ValueError
+  Location: OpenAI response parsing
+  Message: API response contains no valid description.
+  Suggestion: Check the API response structure and content.
+ok
+test_10_malformed_api_response (test_product_generator.TestProductGenerator.test_10_malformed_api_response) ... ERROR in parse_api_response(): IndexError
+  Location: OpenAI response parsing
+  Message: list index out of range
+  Suggestion: Check the API response structure and content.
+ok
+test_11_output_formatting (test_product_generator.TestProductGenerator.test_11_output_formatting) ... ok
+test_12_load_valid_products (test_product_generator.TestProductGenerator.test_12_load_valid_products) ... ok
+test_13_reject_invalid_products (test_product_generator.TestProductGenerator.test_13_reject_invalid_products) ... ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P004
+  Message: price: Input should be greater than 0
+  Suggestion: Fix the invalid fields listed above.
+ERROR in validate_product_data(): ValidationError
+  Location: Product ID: P005
+  Message: name: Field required
+  Suggestion: Fix the invalid fields listed above.
+ok
+test_14_generate_description (test_product_generator.TestProductGenerator.test_14_generate_description) ... ok
+test_15_process_products (test_product_generator.TestProductGenerator.test_15_process_products) ... ok
+test_16_save_results (test_product_generator.TestProductGenerator.test_16_save_results) ... ok
+test_17_file_writing_failure (test_product_generator.TestProductGenerator.test_17_file_writing_failure) ... ERROR in save_results(): FileNotFoundError
+  Location: /var/folders/_f/2z9qk5hx3t37r1m00wrkbgh00000gp/T/tmp2vkzcw1a/missing_directory/results.json
+  Message: [Errno 2] No such file or directory: '/var/folders/_f/2z9qk5hx3t37r1m00wrkbgh00000gp/T/tmp2vkzcw1a/missing_directory/results.json'
+  Suggestion: Check the output directory and permissions.
+ok
+test_18_complete_workflow (test_product_generator.TestProductGenerator.test_18_complete_workflow) ... ok
+test_19_retry_recovery (test_product_generator.TestProductGenerator.test_19_retry_recovery) ... ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 1/3
+  Message: Status: N/A; Connection error.
+  Suggestion: Check connectivity or API availability.
+Retrying after APIConnectionError in 1 seconds.
+ERROR in OpenAIWrapper.generate_description(): APITimeoutError
+  Location: Attempt 2/3
+  Message: Status: N/A; Request timed out.
+  Suggestion: Check connectivity or API availability.
+Retrying after APITimeoutError in 2 seconds.
+ok
+test_20_retry_exhaustion (test_product_generator.TestProductGenerator.test_20_retry_exhaustion) ... ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 1/3
+  Message: Status: N/A; Connection error.
+  Suggestion: Check connectivity or API availability.
+Retrying after APIConnectionError in 1 seconds.
+ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 2/3
+  Message: Status: N/A; Connection error.
+  Suggestion: Check connectivity or API availability.
+Retrying after APIConnectionError in 2 seconds.
+ERROR in OpenAIWrapper.generate_description(): APIConnectionError
+  Location: Attempt 3/3
+  Message: Status: N/A; Connection error.
+  Suggestion: Check connectivity or API availability.
+Maximum API attempts reached.
+ok
+test_21_permanent_authentication_error (test_product_generator.TestProductGenerator.test_21_permanent_authentication_error) ... ERROR in OpenAIWrapper.generate_description(): AuthenticationError
+  Location: OpenAI API invocation
+  Message: Status: 401; Simulated authentication failure
+  Suggestion: Check credentials and request parameters.
+Non-retryable error. Retry skipped.
+ok
+test_22_individual_product_failure (test_product_generator.TestProductGenerator.test_22_individual_product_failure) ... ERROR in OpenAIWrapper.generate_description(): APIError
+  Location: OpenAI API invocation
+  Message: Status: N/A; Simulated API failure
+  Suggestion: Check credentials and request parameters.
+Non-retryable error. Retry skipped.
+ERROR in generate_description(): APIError
+  Location: Product 'Smart Watch' (ID: P002)
+  Message: Status: N/A; Simulated API failure
+  Suggestion: Review API wrapper diagnostics.
+ERROR in process_products(): APIError
+  Location: Product 'Smart Watch' (ID: P002)
+  Message: Description generation or parsing failed.
+  Suggestion: Review the preceding diagnostic messages.
+ok
+test_23_credential_sanitization (test_product_generator.TestProductGenerator.test_23_credential_sanitization) ... ok
+test_24_application_logging (test_product_generator.TestProductGenerator.test_24_application_logging) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 0.120s
+
+OK

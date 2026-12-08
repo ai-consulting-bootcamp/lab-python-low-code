@@ -1,0 +1,31 @@
+
+============================================================
+TEST: OpenAI API error
+============================================================
+ERROR in generate_description(): APIError
+  Location: Product 'Wireless Bluetooth Headphones' (ID: P001)
+  Error type: APIError
+  Status code: N/A
+  Message: Simulated API failure
+  Suggestion: Check API credentials, quota, model and rate limits.
+PASS: APIError correctly handled.
+
+============================================================
+TEST: Network connection error
+============================================================
+ERROR in generate_description(): APIConnectionError
+  Location: Product 'Wireless Bluetooth Headphones' (ID: P001)
+  Message: Simulated connection failure
+  Suggestion: Check internet connectivity and API availability.
+PASS: APIConnectionError correctly handled.
+
+============================================================
+TEST: API timeout error
+============================================================
+ERROR in generate_description(): APITimeoutError
+  Location: Product 'Wireless Bluetooth Headphones' (ID: P001)
+  Message: Request timed out.
+  Suggestion: Check network latency or retry later.
+PASS: APITimeoutError correctly handled.
+
+SUMMARY: All three API error tests passed.

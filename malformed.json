@@ -1,0 +1,10 @@
+
+{
+    "products": [
+        {
+            "id": "P006"
+            "name": "USB Cable",
+            "price": 12.99
+        }
+    ]
+}

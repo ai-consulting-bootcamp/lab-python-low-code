@@ -1,0 +1,8 @@
+============================================================
+TEST: File-writing failure
+============================================================
+ERROR in save_results(): FileNotFoundError
+  Location: File '/var/folders/_f/2z9qk5hx3t37r1m00wrkbgh00000gp/T/tmpltx77_w_/missing_directory/results.json'
+  Message: [Errno 2] No such file or directory: '/var/folders/_f/2z9qk5hx3t37r1m00wrkbgh00000gp/T/tmpltx77_w_/missing_directory/results.json'
+  Suggestion: Check the output directory and permissions.
+PASS: File-writing failure correctly reported.

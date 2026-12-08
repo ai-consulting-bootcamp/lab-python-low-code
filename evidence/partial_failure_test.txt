@@ -1,0 +1,50 @@
+============================================================
+TEST: Individual product failure and recovery
+============================================================
+Validation completed: 3 valid, 0 rejected.
+Processing: Wireless Bluetooth Headphones (ID: P001)
+Processing: Smart Watch (ID: P002)
+ERROR in generate_description(): APIError
+  Location: Product 'Smart Watch' (ID: P002)
+  Error type: APIError
+  Status code: N/A
+  Message: Simulated API failure for second product
+  Suggestion: Check API credentials, quota, model and rate limits.
+ERROR in process_products(): Product processing failed
+  Location: Product 'Smart Watch' (ID: P002)
+  Error type: APIError
+  Message: Description generation or parsing failed.
+  Suggestion: Review the preceding diagnostic message.
+Processing: Laptop Stand (ID: P003)
+
+Processing summary:
+  Total products: 3
+  Successful: 2
+  Failed: 1
+Results saved to: evidence/simulated_partial_failure_results.json
+
+PASS: All three products processed.
+PASS: Individual failure explicitly recorded.
+PASS: Processing continued after API failure.
+PASS: Successful and failed records saved correctly.
+
+Final simulated output:
+[
+  {
+    "product_id": "P001",
+    "name": "Wireless Bluetooth Headphones",
+    "description": "Simulated description for Bluetooth headphones."
+  },
+  {
+    "product_id": "P002",
+    "name": "Smart Watch",
+    "description": null,
+    "status": "failed",
+    "error_type": "APIError"
+  },
+  {
+    "product_id": "P003",
+    "name": "Laptop Stand",
+    "description": "Simulated description for the laptop stand."
+  }
+]
