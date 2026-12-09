@@ -1,0 +1,27 @@
+{
+  "products": [
+    {
+      "id": 21379,
+      "name": "Manchester United Men Solid Black Track Pants",
+      "category": "Apparel > Bottomwear > Track Pants",
+      "colour": "Black",
+      "gender": "Men",
+      "season": "Fall",
+      "usage": "Casual",
+      "image_path": "product_images/21379.jpg"
+    },
+    {
+      "id": "BAD-1",
+      "category": "Apparel > Topwear > Shirts",
+      "image_path": "product_images/15970.jpg"
+    },
+    {
+      "id": "BAD-2",
+      "name": "Blue Mug",
+      "category": "",
+      "colour": 42,
+      "image_path": "product_images/39386.jpg"
+    },
+    "this is not a product"
+  ]
+}

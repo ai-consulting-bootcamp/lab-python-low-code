@@ -1,0 +1,204 @@
+{
+  "products": [
+    {
+      "id": 15970,
+      "name": "Turtle Check Men Navy Blue Shirt",
+      "category": "Apparel > Topwear > Shirts",
+      "colour": "Navy Blue",
+      "gender": "Men",
+      "season": "Fall",
+      "usage": "Casual",
+      "image_path": "product_images/15970.jpg"
+    },
+    {
+      "id": 39386,
+      "name": "Peter England Men Party Blue Jeans",
+      "category": "Apparel > Bottomwear > Jeans",
+      "colour": "Blue",
+      "gender": "Men",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/39386.jpg"
+    },
+    {
+      "id": 59263,
+      "name": "Titan Women Silver Watch",
+      "category": "Accessories > Watches > Watches",
+      "colour": "Silver",
+      "gender": "Women",
+      "season": "Winter",
+      "usage": "Casual",
+      "image_path": "product_images/59263.jpg"
+    },
+    {
+      "id": 21379,
+      "name": "Manchester United Men Solid Black Track Pants",
+      "category": "Apparel > Bottomwear > Track Pants",
+      "colour": "Black",
+      "gender": "Men",
+      "season": "Fall",
+      "usage": "Casual",
+      "image_path": "product_images/21379.jpg"
+    },
+    {
+      "id": 53759,
+      "name": "Puma Men Grey T-shirt",
+      "category": "Apparel > Topwear > Tshirts",
+      "colour": "Grey",
+      "gender": "Men",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/53759.jpg"
+    },
+    {
+      "id": 1855,
+      "name": "Inkfruit Mens Chain Reaction T-shirt",
+      "category": "Apparel > Topwear > Tshirts",
+      "colour": "Grey",
+      "gender": "Men",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/1855.jpg"
+    },
+    {
+      "id": 30805,
+      "name": "Fabindia Men Striped Green Shirt",
+      "category": "Apparel > Topwear > Shirts",
+      "colour": "Green",
+      "gender": "Men",
+      "season": "Summer",
+      "usage": "Ethnic",
+      "image_path": "product_images/30805.jpg"
+    },
+    {
+      "id": 26960,
+      "name": "Jealous 21 Women Purple Shirt",
+      "category": "Apparel > Topwear > Shirts",
+      "colour": "Purple",
+      "gender": "Women",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/26960.jpg"
+    },
+    {
+      "id": 29114,
+      "name": "Puma Men Pack of 3 Socks",
+      "category": "Accessories > Socks > Socks",
+      "colour": "Navy Blue",
+      "gender": "Men",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/29114.jpg"
+    },
+    {
+      "id": 30039,
+      "name": "Skagen Men Black Watch",
+      "category": "Accessories > Watches > Watches",
+      "colour": "Black",
+      "gender": "Men",
+      "season": "Winter",
+      "usage": "Casual",
+      "image_path": "product_images/30039.jpg"
+    },
+    {
+      "id": 9204,
+      "name": "Puma Men Future Cat Remix SF Black Casual Shoes",
+      "category": "Footwear > Shoes > Casual Shoes",
+      "colour": "Black",
+      "gender": "Men",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/9204.jpg"
+    },
+    {
+      "id": 48123,
+      "name": "Fossil Women Black Huarache Weave Belt",
+      "category": "Accessories > Belts > Belts",
+      "colour": "Black",
+      "gender": "Women",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/48123.jpg"
+    },
+    {
+      "id": 18653,
+      "name": "Fila Men Cush Flex Black Slippers",
+      "category": "Footwear > Flip Flops > Flip Flops",
+      "colour": "Black",
+      "gender": "Men",
+      "season": "Fall",
+      "usage": "Casual",
+      "image_path": "product_images/18653.jpg"
+    },
+    {
+      "id": 47957,
+      "name": "Murcia Women Blue Handbag",
+      "category": "Accessories > Bags > Handbags",
+      "colour": "Blue",
+      "gender": "Women",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/47957.jpg"
+    },
+    {
+      "id": 46885,
+      "name": "Ben 10 Boys Navy Blue Slippers",
+      "category": "Footwear > Flip Flops > Flip Flops",
+      "colour": "Navy Blue",
+      "gender": "Boys",
+      "season": "Fall",
+      "usage": "Casual",
+      "image_path": "product_images/46885.jpg"
+    },
+    {
+      "id": 12369,
+      "name": "Reid & Taylor Men Check Purple Shirts",
+      "category": "Apparel > Topwear > Shirts",
+      "colour": "Purple",
+      "gender": "Men",
+      "season": "Fall",
+      "usage": "Formal",
+      "image_path": "product_images/12369.jpg"
+    },
+    {
+      "id": 29928,
+      "name": "Police Men Black Dial Watch PL12889JVSB",
+      "category": "Accessories > Watches > Watches",
+      "colour": "Black",
+      "gender": "Men",
+      "season": "Winter",
+      "usage": "Casual",
+      "image_path": "product_images/29928.jpg"
+    },
+    {
+      "id": 42419,
+      "name": "Gini and Jony Girls Knit White Top",
+      "category": "Apparel > Topwear > Tops",
+      "colour": "White",
+      "gender": "Girls",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/42419.jpg"
+    },
+    {
+      "id": 51832,
+      "name": "Bwitch Beige Full-Coverage Bra BW335",
+      "category": "Apparel > Innerwear > Bra",
+      "colour": "Beige",
+      "gender": "Women",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/51832.jpg"
+    },
+    {
+      "id": 47359,
+      "name": "Baggit Women Brown Handbag",
+      "category": "Accessories > Bags > Handbags",
+      "colour": "Brown",
+      "gender": "Women",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/47359.jpg"
+    }
+  ]
+}
