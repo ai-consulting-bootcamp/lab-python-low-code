@@ -1,0 +1,6 @@
+PASS malformed model JSON: ValueError: _parse_listing_json(): Invalid JSON at line 1, column 2: Expecting property name enclosed in double quotes
+PASS invalid listing fields: ValueError: _validate_listing_description(): description must contain 150-200 words; got 2.
+PASS remote schema mismatch: ValueError: _normalize_dataset(): Dataset is missing columns: ['articleType', 'baseColour', 'gender', 'image', 'productDisplayName']
+PASS missing fallback image: RuntimeError: _load_fallback_image(): Could not load fallback image '/lab-python-low-code/images/does-not-exist.jpg': FileNotFoundError: [Errno 2] No such file or directory: './lab-python-low-code/images/does-not-exist.jpg'
+PASS malformed saved result file: ValueError: load_results(): Invalid JSON in '/tmp/tmpiypnwxc7/bad.json' at line 1, column 2: Expecting property name enclosed in double quotes
+PASS empty batch persistence guard: ValueError: save_results(): No successful listings; existing output was not changed.
