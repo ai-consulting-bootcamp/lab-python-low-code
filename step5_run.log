@@ -1,0 +1,71 @@
+$ python product_generator_refactored.py   (Step 5 version, first run: no products.json yet)
+
+✅ OpenAI client initialized
+✅ Key works. Vision-capable model available: True
+Loading product dataset (streaming)...
+✓ Loaded 20 products
+✓ 20 of 20 products are valid
+✓ Saved 20 products to 'products.json' (the next run will use this file)
+[ 1/20] ✓ Turtle Check Men Navy Blue Shirt
+[ 2/20] ✓ Peter England Men Party Blue Jeans
+[ 3/20] ✓ Titan Women Silver Watch
+[ 4/20] ✓ Manchester United Men Solid Black Track Pants
+[ 5/20] ✓ Puma Men Grey T-shirt
+[ 6/20] ✓ Inkfruit Mens Chain Reaction T-shirt
+[ 7/20] ✓ Fabindia Men Striped Green Shirt
+[ 8/20] ✓ Jealous 21 Women Purple Shirt
+[ 9/20] ✓ Puma Men Pack of 3 Socks
+[10/20] ✓ Skagen Men Black Watch
+[11/20] ✓ Puma Men Future Cat Remix SF Black Casual Shoes
+[12/20] ✓ Fossil Women Black Huarache Weave Belt
+[13/20] ✓ Fila Men Cush Flex Black Slippers
+[14/20] ✓ Murcia Women Blue Handbag
+[15/20] ✓ Ben 10 Boys Navy Blue Slippers
+[16/20] ✓ Reid & Taylor Men Check Purple Shirts
+[17/20] ✓ Police Men Black Dial Watch PL12889JVSB
+[18/20] ✓ Gini and Jony Girls Knit White Top
+[19/20] ✓ Bwitch Beige Full-Coverage Bra BW335
+[20/20] ✓ Baggit Women Brown Handbag
+
+Processed 20 products in 113s: 20 succeeded, 0 failed
+Total tokens: 67642
+Saved: generated_listings.json, generated_listings.csv
+✓ generated_listings.json: 20 results (matches batch: True)
+✓ generated_listings.csv: 20 listings (matches successes: True)
+                                            name  ...  tokens
+0               Turtle Check Men Navy Blue Shirt  ...    3374
+1             Peter England Men Party Blue Jeans  ...    3375
+2                       Titan Women Silver Watch  ...    3359
+3  Manchester United Men Solid Black Track Pants  ...    3376
+4                          Puma Men Grey T-shirt  ...    3387
+
+[5 rows x 3 columns]
+EXIT CODE: 0
+
+$ python test_helpers.py   (free, no API calls)
+--- Step 3 + 4: helpers and the happy path ---
+✓ All helper checks passed (no API calls)
+✓ generate_product_listing() works with a fake client (no API call)
+
+--- Step 5: input errors ---
+✓ Missing image: error result, shows the function, the product and a suggestion
+✓ Product without image_path: clear ValueError instead of a confusing TypeError
+✓ Missing file: shows the file path and the current directory
+✓ Invalid JSON file: shows the line and column of the mistake
+✓ Invalid products: the good one is kept, each bad one shows its id and which fields are wrong
+
+--- Step 5: bad replies from the model ---
+✓ Broken JSON reply: shows where in the reply
+✓ Reply with 'features' as text: caught, and the message names the 'features' field
+✓ Reply that is a JSON list: error result instead of crashing the batch
+✓ Empty reply: shows it happened in parse_api_response()
+
+--- Step 5: API and network errors ---
+✓ Network error: retried 3 times, then shows the REAL message (it was lost in my original code)
+✓ Wrong API key: the batch stops after the first product instead of failing all of them
+✓ Missing API key: says which function and how to fix it
+
+--- Step 5: saving ---
+✓ CSV cannot be saved: clear error, and the JSON with all results is still saved
+
+All tests passed.

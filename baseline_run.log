@@ -1,0 +1,144 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+✅ OpenAI client initialized
+✅ Key works. Vision-capable model available: True
+Loading product dataset (streaming)...
+✓ Loaded 20 products
+Columns: ['id', 'gender', 'masterCategory', 'subCategory', 'articleType', 'baseColour', 'season', 'year', 'usage', 'productDisplayName', 'image']
+✓ Dataset prepared! Total products: 20
+{'id': 15970, 'name': 'Turtle Check Men Navy Blue Shirt', 'category': 'Apparel > Topwear > Shirts', 'colour': 'Navy Blue', 'gender': 'Men', 'season': 'Fall', 'usage': 'Casual', 'image_path': 'product_images\\15970.jpg'}
+{'id': 39386, 'name': 'Peter England Men Party Blue Jeans', 'category': 'Apparel > Bottomwear > Jeans', 'colour': 'Blue', 'gender': 'Men', 'season': 'Summer', 'usage': 'Casual', 'image_path': 'product_images\\39386.jpg'}
+{'id': 59263, 'name': 'Titan Women Silver Watch', 'category': 'Accessories > Watches > Watches', 'colour': 'Silver', 'gender': 'Women', 'season': 'Winter', 'usage': 'Casual', 'image_path': 'product_images\\59263.jpg'}
+{'id': 21379, 'name': 'Manchester United Men Solid Black Track Pants', 'category': 'Apparel > Bottomwear > Track Pants', 'colour': 'Black', 'gender': 'Men', 'season': 'Fall', 'usage': 'Casual', 'image_path': 'product_images\\21379.jpg'}
+Encoded image length: 2388 characters
+Encoded prefix: /9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAgGBgcGBQgHB...
+Data URL prefix: data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQ...
+✓ Round-trip OK: 1789 bytes -> 2388 base64 characters -> same 1789 bytes
+✓ Encoded all 20 product images
+==================================================
+PROMPT TEMPLATE
+==================================================
+You are an expert e-commerce copywriter. Analyze the product image and create a compelling product listing.
+
+Product Information:
+- Name: Turtle Check Men Navy Blue Shirt
+- Category: Apparel > Topwear > Shirts
+- Colour: Navy Blue
+- Target customer: Men
+- Season: Fall
+- Usage: Casual
+
+Please create a professional product listing that includes:
+
+1. **Product Title** (catchy, SEO-friendly, 60 characters max)
+2. **Product Description** (detailed, 150-200 words)
+   - Highlight key features and benefits
+   - Use persuasive language
+   - Include relevant details visible in the image
+3. **Key Features** (bullet points, 5-7 items)
+4. **SEO Keywords** (comma-separated, 10-15 relevant keywords)
+
+Do not mention a price, discounts or availability - that information is not provided.
+
+Format your response as JSON with the following structure:
+{
+    "title": "Product title here",
+    "description": "Full description here",
+    "features": ["Feature 1", "Feature 2", ...],
+    "keywords": "keyword1, keyword2, ..."
+}
+
+Be specific about what you see in the image. Mention colors, materials, design elements, and any distinctive features.
+
+✓ Prompt contains all product info and instructions
+==================================================
+PROMPT TEMPLATE
+==================================================
+You are an expert e-commerce copywriter. Analyze the product image and create a compelling product listing.
+
+Product Information:
+- Name: Wireless Bluetooth Headphones
+- Category: Electronics
+- Additional Info: Price: $79.99. Noise cancelling, 30-hour battery
+
+Please create a professional product listing that includes:
+
+1. **Product Title** (catchy, SEO-friendly, 60 characters max)
+2. **Product Description** (detailed, 150-200 words)
+   - Highlight key features and benefits
+   - Use persuasive language
+   - Include relevant details visible in the image
+3. **Key Features** (bullet points, 5-7 items)
+4. **SEO Keywords** (comma-separated, 10-15 relevant keywords)
+
+Do not mention a price, discounts or availability - that information is not provided.
+
+Format your response as JSON with the following structure:
+{
+    "title": "Product title here",
+    "description": "Full description here",
+    "features": ["Feature 1", "Feature 2", ...],
+    "keywords": "keyword1, keyword2, ..."
+}
+
+Be specific about what you see in the image. Mention colors, materials, design elements, and any distinctive features.
+
+✓ Prompt contains all product info and instructions
+API call succeeded: True
+Response received:   3378 tokens
+JSON parsed:         dict with keys ['description', 'features', 'keywords', 'title']
+
+==================================================
+Product: Turtle Check Men Navy Blue Shirt
+==================================================
+TITLE: Turtle Check Men Navy Blue Shirt - Casual Elegance (50 chars)
+
+DESCRIPTION: Elevate your fall wardrobe with the Turtle Check Men Navy Blue Shirt. Crafted from premium cotton, this shirt combines comfort and style effortlessly. The eye-catching navy blue check pattern adds a touch of sophistication, making it perfect for casual outings or relaxed office days. Featuring a classic button-down collar and short sleeves, it offers a versatile look that pairs well with jeans or chinos. The breathable fabric ensures you stay cool as the temperatures drop, while the tailored fit flatters every body type. Whether you're heading out for brunch or a casual evening with friends, this shirt is your go-to choice for effortlessly chic style. Make a statement this season with a piece that's both timeless and trendy.
+(118 words)
+
+FEATURES:
+ - Premium cotton fabric for ultimate comfort
+ - Stylish navy blue check pattern
+ - Classic button-down collar for a refined look
+ - Short sleeves ideal for fall layering
+ - Breathable material keeps you cool
+ - Versatile design for various occasions
+ - Tailored fit that flatters all body types
+
+KEYWORDS: men's shirts, navy blue shirt, casual shirt, fall apparel, Turtle Check shirt, short sleeve shirt, cotton shirts, stylish men's clothing, check pattern shirt, versatile tops
+[ 1/20] ✓ Turtle Check Men Navy Blue Shirt
+[ 2/20] ✓ Peter England Men Party Blue Jeans
+[ 3/20] ✓ Titan Women Silver Watch
+[ 4/20] ✓ Manchester United Men Solid Black Track Pants
+[ 5/20] ✓ Puma Men Grey T-shirt
+[ 6/20] ✓ Inkfruit Mens Chain Reaction T-shirt
+[ 7/20] ✓ Fabindia Men Striped Green Shirt
+[ 8/20] ✓ Jealous 21 Women Purple Shirt
+[ 9/20] ✓ Puma Men Pack of 3 Socks
+[10/20] ✓ Skagen Men Black Watch
+[11/20] ✓ Puma Men Future Cat Remix SF Black Casual Shoes
+[12/20] ✓ Fossil Women Black Huarache Weave Belt
+[13/20] ✓ Fila Men Cush Flex Black Slippers
+[14/20] ✓ Murcia Women Blue Handbag
+[15/20] ✓ Ben 10 Boys Navy Blue Slippers
+[16/20] ✓ Reid & Taylor Men Check Purple Shirts
+[17/20] ✓ Police Men Black Dial Watch PL12889JVSB
+[18/20] ✓ Gini and Jony Girls Knit White Top
+[19/20] ✓ Bwitch Beige Full-Coverage Bra BW335
+[20/20] ✓ Baggit Women Brown Handbag
+
+Processed 20 products in 122s: 20 succeeded, 0 failed
+Total tokens: 67761
+Saved: generated_listings.json, generated_listings.csv
+✓ generated_listings.json: 20 results (matches batch: True)
+✓ generated_listings.csv: 20 listings (matches successes: True)
+                                            name  ...  tokens
+0               Turtle Check Men Navy Blue Shirt  ...    3376
+1             Peter England Men Party Blue Jeans  ...    3384
+2                       Titan Women Silver Watch  ...    3379
+3  Manchester United Men Solid Black Track Pants  ...    3399
+4                          Puma Men Grey T-shirt  ...    3393
+
+[5 rows x 3 columns]
+
+Broken product -> error | Input error: FileNotFoundError: [Errno 2] No such file or directory: 'product_images/does_not_exist.jpg'
+✓ Missing image returned an error instead of crashing the batch

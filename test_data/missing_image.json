@@ -1,0 +1,18 @@
+{
+  "products": [
+    {
+      "id": 15970,
+      "name": "Turtle Check Men Navy Blue Shirt",
+      "category": "Apparel > Topwear > Shirts",
+      "colour": "Navy Blue",
+      "image_path": "product_images/15970.jpg"
+    },
+    {
+      "id": "NO-IMAGE-1",
+      "name": "Canvas Tote Bag",
+      "category": "Accessories > Bags > Handbags",
+      "colour": "Beige",
+      "image_path": "product_images/does_not_exist.jpg"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "products": [
+    {
+      "id": 15970,
+      "name": "Turtle Check Men Navy Blue Shirt",
+      "category": "Apparel > Topwear > Shirts",
+      "colour": "Navy Blue",
+      "gender": "Men",
+      "season": "Fall",
+      "usage": "Casual",
+      "image_path": "product_images/15970.jpg"
+    },
+    {
+      "id": 39386,
+      "name": "Peter England Men Party Blue Jeans",
+      "category": "Apparel > Bottomwear > Jeans",
+      "colour": "Blue",
+      "gender": "Men",
+      "season": "Summer",
+      "usage": "Casual",
+      "image_path": "product_images/39386.jpg"
+    },
+    {
+      "id": 59263,
+      "name": "Titan Women Silver Watch",
+      "category": "Accessories > Watches > Watches",
+      "colour": "Silver",
+      "gender": "Women",
+      "season": "Winter",
+      "usage": "Casual",
+      "image_path": "product_images/59263.jpg"
+    }
+  ]
+}
