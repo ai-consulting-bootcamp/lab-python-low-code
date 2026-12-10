@@ -1,0 +1,76 @@
+{
+  "model": "gpt-4.1-mini",
+  "dataset_size": 10,
+  "products": [
+    {
+      "slug": "chestnut",
+      "product": "Horse Chestnuts",
+      "title": "Horse Chestnuts Set, Wild Foraged Decor for Crafting, 3-4cm",
+      "photo_url": "https://i.etsystatic.com/54765432/r/il/a0b8d6/6294616418/il_fullxfull.6294616418_bhou.jpg",
+      "prompt": "Write an Etsy listing using the photo and confirmed details.\nProduct name: Horse Chestnuts Set, Wild Foraged Decor for Crafting, 3-4cm\nPrice: EUR 10.00\nCategory: Craft and décor supplies\nRequired in description: For crafting only. Not edible.\nUse confirmed details and visible features. Do not guess quantity, size, or materials.\nReturn a JSON object with these fields:\n- title: string, up to 60 characters\n- description: string, 150–200 words\n- features: list of 5–7 strings\n- keywords: 10–15 SEO keywords as a comma-separated string",
+      "image_bytes": 519555,
+      "response_id": "resp_00910f8ba12d5709016b16daefbf7c87d2b1772c7b5c941457",
+      "status": "saved",
+      "listing": {
+        "title": "Horse Chestnuts Set, Wild Foraged Crafting Decor 3-4cm",
+        "description": "Add a touch of natural beauty to your crafting projects with this set of wild foraged horse chestnuts. Perfect for a variety of craft and décor uses, these horse chestnuts showcase their rich, glossy brown color with distinctive lighter caps. Each piece measures approximately 3-4cm, ideal for adding authentic woodland charm to wreaths, centerpieces, or seasonal displays. Please note, these horse chestnuts are for crafting only and are not edible. Embrace rustic elegance and bring nature indoors with these unique, hand-collected decorating accents.",
+        "features": [
+          "Set of wild foraged horse chestnuts",
+          "Perfect natural accents for crafting and décor",
+          "Measures approximately 3-4cm each",
+          "Rich brown glossy finish with lighter cap detail",
+          "Ideal for wreaths, centerpieces, and seasonal crafts",
+          "Non-edible, for crafting purposes only",
+          "Adds rustic woodland charm to any project"
+        ],
+        "keywords": "horse chestnuts, wild foraged decor, craft supplies, natural decorations, autumn decor, rustic crafting, seasonal craft supplies, woodland decor, natural embellishments, wreath making, centerpiece decorations, craft chestnuts, wild found, non-edible chestnuts"
+      }
+    },
+    {
+      "slug": "pouch",
+      "product": "Personalized Art Nouveau Flat Pouches",
+      "title": "Personalized Art Nouveau Flat Pouches | Alphonse Mucha",
+      "photo_url": "https://i.etsystatic.com/54765432/r/il/ca2423/8938618649/il_fullxfull.8938618649_1t6c.jpg",
+      "prompt": "Write an Etsy listing using the photo and confirmed details.\nProduct name: Personalized Art Nouveau Flat Pouches | Alphonse Mucha\nPrice: EUR 22.95\nCategory: Pouches\nUse confirmed details and visible features. Do not guess quantity, size, or materials.\nReturn a JSON object with these fields:\n- title: string, up to 60 characters\n- description: string, 150–200 words\n- features: list of 5–7 strings\n- keywords: 10–15 SEO keywords as a comma-separated string",
+      "image_bytes": 361544,
+      "response_id": "resp_06abbb81bf3971cc016b16daf6544487d29a1a9339c087f03b",
+      "status": "saved",
+      "listing": {
+        "title": "Personalized Art Nouveau Flat Pouches | Alphonse Mucha",
+        "description": "Elevate your daily essentials with these stunning personalized flat pouches inspired by the iconic Art Nouveau master Alphonse Mucha. Each pouch features intricate, vintage-style artwork with elegant floral and celestial motifs, beautifully framed in ornate borders. Customize your pouch with your chosen name, making it a unique accessory for yourself or a thoughtful gift. These pouches are perfect for organizing makeup, art supplies, or small treasures, combining practical use with artistic charm. They showcase exquisite craftsmanship with a zip closure for secure storage and a classic design that blends timeless beauty with modern personalization.",
+        "features": [
+          "Inspired by Alphonse Mucha's Art Nouveau style",
+          "Customizable with your chosen name",
+          "Zip closure for secure storage",
+          "Decorative floral and celestial artwork",
+          "Elegant vintage-inspired design",
+          "Flat and compact pouch ideal for daily essentials",
+          "Perfect gift for art lovers and vintage enthusiasts"
+        ],
+        "keywords": "Art Nouveau pouch, personalized pouch, Alphonse Mucha art, vintage makeup bag, flat cosmetic pouch, custom name pouch, decorative zip pouch, stylish storage bag, elegant gift idea, floral design pouch, celestial art pouch, unique gift for her, vintage style accessory, artistic pouch, custom flat pouch"
+      }
+    },
+    {
+      "slug": "raven",
+      "product": "Gothic Raven Pillow Cover",
+      "title": "Gothic Raven Pillow Cover, Dark Academia Home Accent, Crow Cushion, Witchy Decor, Black Bird Throw, Spooky Gift",
+      "photo_url": "https://i.etsystatic.com/54765432/r/il/6e1e98/8731901337/il_fullxfull.8731901337_8vzp.jpg",
+      "prompt": "Write an Etsy listing using the photo and confirmed details.\nProduct name: Gothic Raven Pillow Cover, Dark Academia Home Accent, Crow Cushion, Witchy Decor, Black Bird Throw, Spooky Gift\nPrice: EUR 21.00\nCategory: Pillow covers\nUse confirmed details and visible features. Do not guess quantity, size, or materials.\nReturn a JSON object with these fields:\n- title: string, up to 60 characters\n- description: string, 150–200 words\n- features: list of 5–7 strings\n- keywords: 10–15 SEO keywords as a comma-separated string",
+      "image_bytes": 288639,
+      "response_id": "resp_05510af8c56bef01016b16dafe5a3487d2875e362a987b5c9c",
+      "status": "saved",
+      "listing": {
+        "title": "Gothic Raven Pillow Cover, Dark Academia Throw",
+        "description": "Elevate your home decor with this striking Gothic Raven Pillow Cover, perfect for lovers of dark academia and witchy aesthetics. Featuring a detailed black raven perched before a full, glowing golden moon, this cushion cover is accented with vivid red poppies and intricate golden vines that create a mystical and spooky ambiance. This crow cushion cover adds a unique and mysterious touch to any living room, bedroom, or reading nook. Ideal as a special gift for gothic enthusiasts or those who adore black bird accents, this pillow cover blends artful design with a witchy, spooky vibe to enhance your home accent collection.",
+        "features": [
+          "Detailed black raven design with golden moon backdrop",
+          "Vivid red poppies and ornate golden floral border",
+          "Perfect accent for dark academia and gothic decor",
+          "Witchy and spooky aesthetic ideal for unique home decor",
+          "Great gift for gothic and occult style lovers"
+        ],
+        "keywords": "gothic pillow cover, raven cushion, dark academia decor, crow throw, witchy pillow, black bird decor, spooky home accent, gothic gift, halloween pillow, moody home decor, occult cushion, red poppy pillow, moon motif pillow, mystical cushion cover"
+      }
+    }
+  ]
+}
