@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Bluetooth Headphones",
+    "price": 99.99,
+    "category": "Electronics",
+    "description": "### Wireless Bluetooth Headphones\n\nExperience exceptional sound quality and immersive audio with our Wireless Bluetooth Headphones, priced at $99.99. Designed with advanced Bluetooth 5.0 technology, these headphones offer a seamless connection and superior noise cancellation, allowing you to enjoy your music without distractions. With a focus on comfort, they provide a perfect fit for long listening sessions.\n\n- **Crystal-Clear Sound:** Enjoy high-fidelity audio with noise-cancelling technology that blocks out unwanted background noise.\n- **Long-Lasting Connectivity:** Bluetooth 5.0 ensures a stable connection and extended range for ultimate user convenience.\n- **Comfortable Design:** Ergonomically designed for a snug fit, making them perfect for extended wear, whether at home or on the go."
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch",
+    "price": 249.99,
+    "category": "Wearables",
+    "description": "### Smart Watch\n\nElevate your everyday fitness and convenience with our Smart Watch, now available for $249.99. This sleek, water-resistant wearable seamlessly combines style and functionality, ensuring you stay on track with your health and outdoor adventures.\n\n- **Heart-Rate Monitor:** Keep tabs on your heart health in real time, helping you make informed fitness decisions.\n- **GPS Tracking:** Navigate your routes and track your outdoor activities with built-in GPS.\n- **Water Resistance:** Enjoy peace of mind while swimming or exercising in the rain, knowing your device is protected."
+  },
+  {
+    "id": 3,
+    "name": "Laptop Stand",
+    "price": 49.99,
+    "category": "Accessories",
+    "description": "### Laptop Stand - $49.99\n\nElevate your workspace with our sleek Laptop Stand, expertly crafted from high-quality aluminum. This stand features adjustable height settings, ensuring ergonomic comfort, while integrated cable management keeps your desk organized and clutter-free. Perfect for enhancing productivity whether you’re working from home or at the office. \n\n- **Ergonomic Design**: Adjustable height settings promote better posture and reduce neck strain.\n- **Durable Material**: Premium aluminum construction offers stability and a modern aesthetic.\n- **Organized Workspace**: Built-in cable management system keeps your cords neat and tidy."
+  }
+]

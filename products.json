@@ -1,0 +1,23 @@
+[
+  {
+    "id": 1,
+    "name": "Wireless Bluetooth Headphones",
+    "category": "Electronics",
+    "price": 99.99,
+    "features": ["Bluetooth 5.0", "Noise cancelling", "Comfortable fit"]
+  },
+  {
+    "id": 2,
+    "name": "Smart Watch",
+    "category": "Wearables",
+    "price": 249.99,
+    "features": ["Heart-rate monitor", "GPS", "Water resistant"]
+  },
+  {
+    "id": 3,
+    "name": "Laptop Stand",
+    "category": "Accessories",
+    "price": 49.99,
+    "features": ["Adjustable height", "Aluminum construction", "Cable management"]
+  }
+]

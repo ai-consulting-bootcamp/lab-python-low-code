@@ -1,0 +1,28 @@
+2026-12-24 11:15:59,451 - product_generator - INFO - Validated product id=99
+2026-12-24 11:15:59,451 - product_generator - INFO - Loading JSON from products.json
+2026-12-24 11:15:59,451 - product_generator - INFO - Validated product id=1
+2026-12-24 11:15:59,451 - product_generator - INFO - Validated product id=2
+2026-12-24 11:15:59,451 - product_generator - INFO - Validated product id=3
+2026-12-24 11:15:59,452 - product_generator - INFO - Loading JSON from /var/folders/mr/wrdl419d46j9q3hlzzlpp0lw0000gn/T/tmpd5mu1p4p/missing.json
+2026-12-24 11:15:59,452 - product_generator - ERROR - ERROR in load_json_file(): FileNotFoundError
+  Location: file '/var/folders/mr/wrdl419d46j9q3hlzzlpp0lw0000gn/T/tmpd5mu1p4p/missing.json' was not found
+  Current directory: /Users/skanthaliya/Desktop/Development Area/Ironhack/lab-python-low-code
+  Suggestion: check the path and run from the project directory
+2026-12-24 11:15:59,452 - product_generator - INFO - Loading JSON from /var/folders/mr/wrdl419d46j9q3hlzzlpp0lw0000gn/T/tmpd5mu1p4p/malformed.json
+2026-12-24 11:15:59,452 - product_generator - ERROR - ERROR in load_json_file(): JSONDecodeError
+  Location: file '/var/folders/mr/wrdl419d46j9q3hlzzlpp0lw0000gn/T/tmpd5mu1p4p/malformed.json', line 1, column 15
+  Message: Expecting value
+  Suggestion: check JSON syntax near line 1
+2026-12-24 11:15:59,453 - product_generator - ERROR - Validation failed for product bad-id
+2026-12-24 11:15:59,470 - product_generator - INFO - Loading JSON from products.json
+2026-12-24 11:15:59,470 - product_generator - INFO - Validated product id=1
+2026-12-24 11:15:59,470 - product_generator - INFO - Validated product id=2
+2026-12-24 11:15:59,470 - product_generator - INFO - Validated product id=3
+2026-12-24 11:15:59,470 - product_generator - INFO - Sending API request, attempt 1
+2026-12-24 11:16:03,603 - product_generator - INFO - Generated description for product id=1
+2026-12-24 11:16:03,603 - product_generator - INFO - Sending API request, attempt 1
+2026-12-24 11:16:06,251 - product_generator - INFO - Generated description for product id=2
+2026-12-24 11:16:06,251 - product_generator - INFO - Sending API request, attempt 1
+2026-12-24 11:16:09,177 - product_generator - INFO - Generated description for product id=3
+2026-12-24 11:16:09,178 - product_generator - INFO - Saved 3 records to product_descriptions_output.json
+2026-12-24 11:16:09,178 - product_generator - INFO - Completed the refactored product generator
